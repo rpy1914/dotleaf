@@ -3,33 +3,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Dotleaf｜写真やイラストで作る画像入りQRコード</title>
+<title>キューアールモドキ｜写真やイラストで作る画像入りQRコード</title>
 <meta name="description" content="写真やイラストを使って、オリジナルのQRコードを作成。絵の見え方を調整し、読み取りを確認してPNGで保存できます。">
 <meta name="theme-color" content="#006853">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22%23006850%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M1%201h13v13H1z%20M5%205v5h5V5z%20M1%2018h13v13H1z%20M5%2022v5h5v-5z%20M18%2018h13v13H18z%20M22%2022v5h5v-5z%22%2F%3E%3Cpath%20fill%3D%22%23f06440%22%20d%3D%22M18%2014Q16-1%2031%201Q32%2016%2018%2014%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22%23006850%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M1%201h13v13H1z%20M5%205v5h5V5z%20M1%2018h13v13H1z%20M5%2022v5h5v-5z%20M18%2018h13v13H18z%20M22%2022v5h5v-5z%22%2F%3E%3Cpath%20d%3D%22M22.6%208.4h4.1l.65%204q.2%201.6-1.6%201.6h-2.2q-1.8%200-1.6-1.6z%22%2F%3E%3Cpath%20fill%3D%22%23f15c3a%22%20d%3D%22M17.5%207.4C17.9%203.9%2020.8.7%2024.6.7s6.7%203.2%207.1%206.7q.15%201.8-1.7%201.8H19.2q-1.85%200-1.7-1.8Z%22%2F%3E%3Cg%20fill%3D%22%23fff9e9%22%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%225.4%22%20r%3D%221.3%22%2F%3E%3Ccircle%20cx%3D%2226.9%22%20cy%3D%224%22%20r%3D%221.15%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <link rel="canonical" href="https://rpy1914.github.io/dotleaf/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:site_name" content="Dotleaf">
-<meta property="og:title" content="Dotleaf｜写真やイラストで作る画像入りQRコード">
+<meta property="og:site_name" content="キューアールモドキ">
+<meta property="og:title" content="キューアールモドキ｜写真やイラストで作る画像入りQRコード">
 <meta property="og:description" content="写真やイラストを使って、オリジナルのQRコードを作成。絵の見え方を調整し、読み取りを確認してPNGで保存できます。">
 <meta property="og:url" content="https://rpy1914.github.io/dotleaf/">
-<meta property="og:image" content="https://rpy1914.github.io/dotleaf/dotleaf.png">
+<meta property="og:image" content="https://rpy1914.github.io/dotleaf/dotleaf.png?v=qr-modoki">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Dotleaf と、きのこのイラストを重ねたQRコード">
+<meta property="og:image:alt" content="キューアールモドキのロゴと、きのこのイラストを重ねたQRコード">
+<meta property="og:image:type" content="image/png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="キューアールモドキ｜写真やイラストで作る画像入りQRコード">
+<meta name="twitter:description" content="写真やイラストを使って、オリジナルのQRコードを作成。絵の見え方を調整し、読み取りを確認してPNGで保存できます。">
+<meta name="twitter:image" content="https://rpy1914.github.io/dotleaf/dotleaf.png?v=qr-modoki">
+<meta name="twitter:image:alt" content="キューアールモドキのロゴと、きのこのイラストを重ねたQRコード">
 <style>
 :root{--ink:#142f2c;--fg:#26423d;--soft:#536963;--green:#006853;--line:#dae3de;--orange:#f56442;--pale:#eaf6f0;color:var(--ink);background:#f7f9f6;font:16px/1.6 'Segoe UI','Yu Gothic UI','Hiragino Sans','Meiryo',sans-serif}
 *{box-sizing:border-box}body,h1,h2,p{margin:0}button,input{font:inherit;color:inherit}button{border:0;background:transparent;padding:0;cursor:pointer;touch-action:manipulation}button[disabled],input:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e48d44;outline-offset:3px}svg{width:1.17em;height:1.17em;stroke:currentColor;stroke-width:1.85;fill:none;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
-.row,.pair,.brand,.sub,.action,.sample,.status,.tabs,.more,.iconBtn,.choice,.note{display:flex;align-items:center;gap:.55rem}.pair{justify-content:space-between}.shell{width:min(1030px,93vw);margin:auto}header{background:#fff;border-bottom:1px solid var(--line)}header .shell{height:68px}.brand{font:750 1.48rem/1 'Segoe UI',sans-serif;letter-spacing:-.05em;gap:9px}.brand svg{width:31px;height:31px;stroke:none}.more{border-radius:10px;color:#255045;font-size:.91rem;font-weight:620;padding:8px 12px}.more:hover,.iconBtn:hover{background:#edf4ee}.more svg{width:19px;height:19px}
+.row,.pair,.brand,.sub,.action,.sample,.status,.tabs,.more,.iconBtn,.choice,.note{display:flex;align-items:center;gap:.55rem}.pair{justify-content:space-between}.shell{width:min(1030px,93vw);margin:auto}header{background:#fff;border-bottom:1px solid var(--line)}header .shell{height:68px}.brand{font:800 1.4rem/1.25 'Noto Sans JP','Yu Gothic UI','Hiragino Sans','Meiryo',sans-serif;letter-spacing:-.035em;gap:9px;white-space:nowrap}.brand svg{width:31px;height:31px;stroke:none}.more{border-radius:10px;color:#255045;font-size:.91rem;font-weight:620;padding:8px 12px}.more:hover,.iconBtn:hover{background:#edf4ee}.more svg{width:19px;height:19px}
 .intro{margin:clamp(20px,3.6vh,40px) 0 20px}h1{font-size:clamp(1.5rem,2.55vw,2.05rem);line-height:1.35;letter-spacing:.012em}.sub{font-size:.91rem;color:var(--soft)}.sub svg{color:var(--green)}.workspace{border:1px solid #dbe4df;display:grid;grid-template-columns:1.13fr 1fr;border-radius:24px;overflow:hidden;background:white;box-shadow:0 10px 35px #14392708}
 .preview{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:26px 28px 24px;min-width:0;background:radial-gradient(#b7cdc57a .8px,transparent 1px) 0 0/16px 16px,#e5f1eb;border-right:1px solid #dbe5df;gap:20px}
 .tabs,.choice{background:#d6e7de;border-radius:12px;padding:4px;gap:2px}.tabs button,.choice button{border-radius:9px;min-height:36px;padding:5px 19px;font-weight:610;color:#455d54;font-size:.91rem}.tabs [aria-pressed=true],.choice [aria-pressed=true]{background:white;box-shadow:0 2px 6px #164a3814;color:var(--green)}.tabs button:hover,.choice button:hover{color:#003d30}.paper{position:relative;display:grid;place-items:center;width:min(100%,415px);aspect-ratio:1;background:#fff;box-shadow:0 12px 30px #1c493c14,0 2px 5px #1c493c0e;border-radius:16px;overflow:hidden}.paper canvas{display:block;width:100%;height:auto;aspect-ratio:1;user-select:none}.paper canvas.move{cursor:grab;touch-action:none}.paper canvas.moving{cursor:grabbing}#blank{font-size:.95rem;color:var(--soft);position:absolute;inset:0;margin:auto;text-align:center;align-content:center;padding:20px}.status{font-weight:650;color:var(--green);font-size:.93rem;justify-content:center;gap:7px}.status svg{height:20px;width:20px}.status[data-tone=warn]{color:#8b4507}.status[data-tone=idle]{color:#48665e}.readings{text-align:center}.readings p{font-size:.82rem;color:#48665e;margin-top:3px}.panel{padding:27px 34px 28px;display:flex;flex-direction:column;gap:20px;justify-content:space-between;min-width:0}.heading,label{font-size:.98rem;font-weight:670}.meta{font-size:.81rem;color:var(--soft)}.field{border:1px solid #c7d5cf;border-radius:11px;display:flex;gap:10px;padding:0 12px;align-items:center;height:46px;color:#627870;margin-top:8px}.field:focus-within{outline:2px solid #00725a;outline-offset:1px}.field svg{width:18px}.field input{flex:1;min-width:0;height:100%;border:none;outline:none;color:#182c27;background:transparent;font-size:1rem;padding:0}.iconBtn{justify-content:center;flex-shrink:0;border-radius:7px;width:29px;height:29px}.sample{margin-top:10px;gap:12px;position:relative}.thumb{width:60px;aspect-ratio:1;border-radius:11px;flex-shrink:0;position:relative}.thumb img{width:100%;height:100%;display:block;object-fit:cover;border-radius:inherit}.thumb[aria-pressed=true]{outline:2px solid #02735b;outline-offset:2px}.thumb[aria-pressed=true]:after{content:'';position:absolute;right:-5px;bottom:-5px;width:18px;height:18px;border:2px solid white;border-radius:50%;background:#006650 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5 9-10' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center}.load{border:1.5px dashed #7a9c8f;color:#075f4c;border-radius:11px;min-height:60px;gap:7px;flex:1;font-weight:650;justify-content:center;font-size:.9rem;background:#f6fbf8;padding:4px}.load:hover,.load.hot{border-color:#00634c;background:#def3e8}.load svg{width:20px;height:20px}.uploadAlert{color:#984216;font-size:.85rem;margin-top:7px}.range{display:grid;gap:5px}.range .pair{min-height:25px}output{font:650 .93rem/1.5 'Segoe UI',sans-serif;color:var(--green);font-variant-numeric:tabular-nums}
 input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:23px;background:transparent;margin:0;cursor:pointer;display:block;accent-color:var(--green)}input[type=range]::-webkit-slider-runnable-track{height:6px;background:linear-gradient(to right,var(--green) 0 var(--p),#dfe9e3 var(--p) 100%);border-radius:8px}input[type=range]::-moz-range-track{height:6px;background:linear-gradient(to right,var(--green) 0 var(--p),#dfe9e3 var(--p) 100%);border-radius:8px}input[type=range]::-webkit-slider-thumb{appearance:none;width:19px;height:19px;border:3px solid white;border-radius:50%;background:var(--green);box-shadow:0 0 0 1px #c0d4c9,0 1px 5px #14352728;margin-top:-6.5px}input[type=range]::-moz-range-thumb{width:13px;height:13px;border:3px solid white;border-radius:50%;background:var(--green);box-shadow:0 0 0 1px #c0d4c9}input[type=range]:active{filter:brightness(.8)}.tune{display:grid;gap:15px;border-top:1px solid #e2e9e5;padding-top:17px}.choice{background:#eef3f0;padding:3px;border-radius:10px}.choice button{min-height:32px;padding:3px 16px;border-radius:8px}.shape{display:inline-block;background:currentColor;width:11px;height:11px;margin-right:.5rem;border-radius:1px}.round{border-radius:50%}.mini{font-size:.82rem;display:flex;justify-content:space-between;color:#5c716a}.center{justify-content:center}.mini button{color:var(--green);font-weight:650}.mini button:hover{text-decoration:underline}.action{justify-content:center;width:100%;font-weight:650;min-height:51px;font-size:1.02rem;letter-spacing:.01em;color:white;background:#006953;border-radius:12px;margin-bottom:6px}.action svg{width:22px;height:22px}.action:not(:disabled):hover{background:#005341}.action:not(:disabled):active{transform:translateY(1px)}.note{font-size:.855rem;color:var(--soft);justify-content:center;margin:18px auto 28px;align-items:baseline}.note svg{width:16px;height:16px;align-self:center}.crop{margin-top:14px}.crop label{font-size:.87rem}.crop output{font-size:.85rem}.crop button{color:var(--green)}.crop .pair{gap:.4rem}.crop input{flex:1;min-width:0}.crop .meta{margin-top:2px}
 dialog{border:0;border-radius:21px;max-width:min(92vw,570px);padding:26px 30px;box-shadow:0 12px 60px #1636314a;color:var(--ink)}dialog::backdrop{background:#122e28a6}dialog h2{font-size:1.25rem}dialog p{font-size:.93rem;line-height:1.85;margin-top:14px;color:#29473d}dialog .demo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:.84rem;text-align:center;margin-top:18px}dialog canvas{display:block;border-radius:8px;width:100%;height:auto;background:#e1efe5;margin-bottom:6px}dialog .fine{font-size:.84rem;color:#455f56;border-top:1px solid var(--line);padding-top:12px}small{display:block;margin-top:14px;color:var(--soft);font-size:.76rem}a{color:#006650}button[hidden],[hidden]{display:none!important}
 @media(max-width:950px){.panel{padding:23px}.preview{padding:25px 21px;justify-content:center;gap:27px}.workspace{grid-template-columns:1.04fr 1fr}.thumb{width:51px}.load{min-height:51px;font-size:.86rem}.sample{gap:10px}.tabs button{padding:4px 13px}.intro{margin:21px 0 17px}}
-@media(max-width:760px){header .shell{height:56px}.shell{width:min(94vw,540px)}.brand{font-size:1.26rem}.brand svg{width:26px;height:26px}.more{padding:6px;font-size:.87rem}.intro{margin:17px 4px 15px}.intro .sub{display:none}h1{font-size:1.45rem}.workspace{display:flex;flex-direction:column;border-radius:18px}.preview{padding:15px 18px;gap:12px;border:none;border-bottom:1px solid var(--line)}.paper{width:min(100%,37vh,332px);border-radius:11px}.tabs button{min-height:30px;padding:3px 13px;font-size:.87rem}.readings p{font-size:.78rem}.panel{gap:18px;padding:18px 20px 20px}.sample{gap:11px}.thumb{width:clamp(45px,13vw,58px)}.load{font-size:.85rem;min-height:clamp(45px,13vw,58px)}.note{font-size:.8rem;margin:13px 6px 20px;gap:5px}.choice button{padding:3px 12px}.status{font-size:.88rem}.note svg{display:none}dialog{padding:20px}.tune{gap:13px}}
+@media(max-width:760px){header .shell{height:56px}.shell{width:min(94vw,540px)}.brand{font-size:clamp(.99rem,4.96vw,1.22rem);gap:6px}.brand svg{width:26px;height:26px}.more{padding:6px;font-size:.87rem}.intro{margin:17px 4px 15px}.intro .sub{display:none}h1{font-size:1.45rem}.workspace{display:flex;flex-direction:column;border-radius:18px}.preview{padding:15px 18px;gap:12px;border:none;border-bottom:1px solid var(--line)}.paper{width:min(100%,37vh,332px);border-radius:11px}.tabs button{min-height:30px;padding:3px 13px;font-size:.87rem}.readings p{font-size:.78rem}.panel{gap:18px;padding:18px 20px 20px}.sample{gap:11px}.thumb{width:clamp(45px,13vw,58px)}.load{font-size:.85rem;min-height:clamp(45px,13vw,58px)}.note{font-size:.8rem;margin:13px 6px 20px;gap:5px}.choice button{padding:3px 12px}.status{font-size:.88rem}.note svg{display:none}dialog{padding:20px}.tune{gap:13px}}
 @media(max-width:394px){.sample{gap:9px}.panel{padding:17px 15px}.load{gap:4px}.load svg{width:17px}.load span.end{display:none}.choice button{padding:3px 10px}.tabs button{padding:3px 10px}}@media(max-width:345px){.load svg{display:none}.thumb{width:42px}.load{font-size:.8rem}.tabs button{padding:3px 8px}.panel{padding:17px 12px}.intro h1{font-size:1.29rem}}@media(max-height:790px) and (min-width:761px){header .shell{height:56px}.intro{margin:17px 0 15px}.intro h1{font-size:1.7rem}.panel{padding-top:21px;padding-bottom:20px;gap:16px}.tune{gap:12px}.preview{padding-block:20px;gap:15px}.paper{max-width:390px}.note{margin-top:12px}}
 .workspace{grid-template-columns:1.07fr 1fr}
 .bitLabel{font-size:.9rem;font-weight:600}
@@ -343,6 +348,24 @@ footer .credit{margin-left:auto;gap:8px;white-space:nowrap}footer .credit strong
 #tightTune:hover{color:#013b2e}
 #looks:has(#tuneNote:not([hidden])){padding-bottom:11px}
 @media(max-width:390px){#tuneNote,#tightTune{font-size:.78rem}}
+#guide .species{margin:16px 0 18px;padding:14px 17px 15px;background:#edf6ef;border-radius:14px;color:#163f32}
+.species .row{gap:12px}
+.species img{width:48px;height:48px;border-radius:50%;flex:none}
+.species h3{margin:0;font-size:1.07rem;line-height:1.5;font-weight:750;letter-spacing:.025em}
+.species small{margin:1px 0 0;color:#38644e;font-size:.8rem}
+.species p{margin:9px 0 0;font-size:.89rem;line-height:1.75}
+.species b{color:#00614a;margin-right:.65em}
+@media(max-width:385px){
+  header .more{white-space:nowrap;gap:4px;font-size:.81rem}
+  header .more svg{width:16px}
+  .brand svg{width:23px;height:23px}
+  #guide .species{padding:12px}
+  .species .row{gap:9px}
+  .species h3{font-size:1rem}
+  .species small{font-size:.74rem}
+  #guide h2{font-size:1.05rem}
+}
+@media(max-width:345px){header .more svg{display:none}}
 </style></head>
 <body data-mode="easy">
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -352,12 +375,12 @@ footer .credit{margin-left:auto;gap:8px;white-space:nowrap}footer .credit strong
 <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5M12 7.5v.1"/></symbol>
 <symbol id="restartIcon" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></symbol>
 <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14.5v2"/></symbol></defs></svg>
-<header><div class="shell pair"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#006850"><path fill-rule="evenodd" d="M1 1h13v13H1z M5 5v5h5V5z M1 18h13v13H1z M5 22v5h5v-5z M18 18h13v13H18z M22 22v5h5v-5z"/><path fill="#f06440" d="M18 14Q16-1 31 1Q32 16 18 14"/></g></svg>Dotleaf</div>
+<header><div class="shell pair"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#006850"><path fill-rule="evenodd" d="M1 1h13v13H1z M5 5v5h5V5z M1 18h13v13H1z M5 22v5h5v-5z M18 18h13v13H18z M22 22v5h5v-5z"/><path d="M22.6 8.4h4.1l.65 4q.2 1.6-1.6 1.6h-2.2q-1.8 0-1.6-1.6z"/><path fill="#f15c3a" d="M17.5 7.4C17.9 3.9 20.8.7 24.6.7s6.7 3.2 7.1 6.7q.15 1.8-1.7 1.8H19.2q-1.85 0-1.7-1.8Z"/><g fill="#fff9e9"><circle cx="22" cy="5.4" r="1.3"/><circle cx="26.9" cy="4" r="1.15"/></g></g></svg>キューアールモドキ</div>
 <div class="modes" id="modes" role="group" aria-label="操作モード">
 <button type="button" data-mode="easy" aria-pressed="true">簡単モード</button>
 <button type="button" data-mode="expert" aria-pressed="false">発展モード</button></div>
 <button type="button" class="more" id="how"><svg><use href="#help"/></svg>仕組みを見る</button></div></header>
-<main class="shell" aria-label="Dotleaf">
+<main class="shell" aria-label="キューアールモドキ">
 
 <section class="workspace">
 <div class="preview">
@@ -451,6 +474,10 @@ footer .credit{margin-left:auto;gap:8px;white-space:nowrap}footer .credit strong
 <small>生成には qrcode-generator、検証には jsQR を使用しています。両者のライセンスはファイル内に記載しています。QRコードは株式会社デンソーウェーブの登録商標です。</small></dialog>
 <dialog id="guide" aria-labelledby="easyGuide">
 <div class="pair"><h2 id="easyGuide">画像入りQRコードの作り方</h2><button class="iconBtn" id="closeGuide" aria-label="使い方を閉じる"><svg><use href="#cross"/></svg></button></div>
+<aside class="species" aria-labelledby="speciesName">
+<div class="row"><img id="specimen" alt="" width="48" height="48"><div><h3 id="speciesName">キューアールモドキ</h3><small>二次元コード科　キューアール属</small></div></div>
+<p><b>生態</b>写真やイラストに擬態する珍しいキノコ。模様が少し欠けても、誤り訂正で情報を復元できる。擬態がうますぎると、スマートフォンにも見つけてもらえない。</p>
+</aside>
 <ol class="steps">
 <li><b>開いてほしいページのURLを貼ります。</b><br>最初のURLは見本です。短い文章も入れられます。</li>
 <li><b>背景にする画像を選びます。</b><br>お手持ちの写真は正方形に切り取ります。画像を拡大したり、指やマウスで動かしたりできます。</li>
@@ -13936,6 +13963,7 @@ function resetPosition(){
   zoom.value=100;regulate(zoom);
   offsetX=offsetY=0;
 }
+$('specimen').src=illustrations[0].url;
 const samples=illustrations.map(({label,url},index)=>{
   const button=document.createElement('button');
   button.type='button';button.title=label;button.className='thumb';
