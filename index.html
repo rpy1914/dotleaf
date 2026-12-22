@@ -3,7 +3,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Dotleaf</title>
+<title>Dotleaf｜写真やイラストで作る画像入りQRコード</title>
+<meta name="description" content="写真やイラストを使って、オリジナルのQRコードを作成。絵の見え方を調整し、読み取りを確認してPNGで保存できます。">
+<meta name="theme-color" content="#006853">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22%23006850%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M1%201h13v13H1z%20M5%205v5h5V5z%20M1%2018h13v13H1z%20M5%2022v5h5v-5z%20M18%2018h13v13H18z%20M22%2022v5h5v-5z%22%2F%3E%3Cpath%20fill%3D%22%23f06440%22%20d%3D%22M18%2014Q16-1%2031%201Q32%2016%2018%2014%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="canonical" href="https://rpy1914.github.io/dotleaf/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Dotleaf">
+<meta property="og:title" content="Dotleaf｜写真やイラストで作る画像入りQRコード">
+<meta property="og:description" content="写真やイラストを使って、オリジナルのQRコードを作成。絵の見え方を調整し、読み取りを確認してPNGで保存できます。">
+<meta property="og:url" content="https://rpy1914.github.io/dotleaf/">
+<meta property="og:image" content="https://rpy1914.github.io/dotleaf/dotleaf.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dotleaf と、きのこのイラストを重ねたQRコード">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--ink:#142f2c;--fg:#26423d;--soft:#536963;--green:#006853;--line:#dae3de;--orange:#f56442;--pale:#eaf6f0;color:var(--ink);background:#f7f9f6;font:16px/1.6 'Segoe UI','Yu Gothic UI','Hiragino Sans','Meiryo',sans-serif}
 *{box-sizing:border-box}body,h1,h2,p{margin:0}button,input{font:inherit;color:inherit}button{border:0;background:transparent;padding:0;cursor:pointer;touch-action:manipulation}button[disabled],input:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e48d44;outline-offset:3px}svg{width:1.17em;height:1.17em;stroke:currentColor;stroke-width:1.85;fill:none;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
@@ -211,6 +226,117 @@ footer .credit{margin-left:auto;gap:8px;white-space:nowrap}footer .credit strong
  footer.shell{padding:12px 6px 21px;font-size:.76rem;gap:5px}footer .credit strong{font-size:.9rem}footer span{gap:4px}
 }
 @media(max-width:520px){#stats .tablebox table{font-size:.75rem}#stats th,#stats td{padding-inline:3px}#stats th{line-height:1.4}}
+
+#cameraDialog{width:min(92vw,520px);max-height:90dvh;overflow:auto}
+#cameraResults p{font-size:.86rem;line-height:1.65;margin-top:10px}
+#cameraResults table{border-spacing:0;table-layout:fixed;width:100%;font-size:.85rem;font-variant-numeric:tabular-nums;margin-top:10px}
+#cameraResults th,#cameraResults td{text-align:center;border-bottom:1px solid var(--line);padding:5px 0}
+#cameraResults th:first-child{text-align:left;font-weight:550;width:49%}
+#cameraResults th span{display:flex;align-items:center;gap:8px}
+#cameraResults canvas{width:46px;height:46px;margin:0;border-radius:5px;flex:none}
+#cameraResults thead,#cameraResults tfoot{background:#f0f6f3}
+#cameraResults tfoot{font-weight:670}
+#cameraResults tfoot td{white-space:pre-line}
+#cameraResults td.hit{color:var(--green);font-weight:620}
+#cameraResults td.miss{color:#9b4604}
+#cameraResults thead th:first-child,#cameraResults tfoot th:first-child{padding-inline-start:7px}
+#cameraResults small{margin-top:6px}
+@media(max-width:425px){
+ #cameraDialog{padding:16px}#cameraResults table{font-size:.8rem}
+ #cameraResults canvas{width:36px;height:36px}#cameraResults th span{gap:4px}
+}
+@media(max-width:350px){#cameraResults canvas{width:28px;height:28px}#cameraResults table{font-size:.74rem}}
+.lightBtn,.exportLine select,.encChoice select{background:#fff;border:1px solid #bfd7cb;border-radius:9px;padding:5px 10px;min-height:34px;color:#075d4b;font:620 .85rem/1.35 'Segoe UI','Yu Gothic UI','Hiragino Sans','Meiryo',sans-serif;cursor:pointer}
+.lightBtn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.lightBtn:hover:not(:disabled){background:#f1fbf6;border-color:#80ae9a}
+.example,.experiment{font-size:.75rem;line-height:1.5;font-weight:640;color:#8b4416;background:#ffefe1;padding:2px 8px;border-radius:7px;white-space:nowrap}
+#exampleHint{margin-right:auto}#urlBlock .pair{flex-wrap:wrap;gap:3px 9px}
+#autoTune{margin-right:auto;margin-left:8px;min-height:31px;padding:4px 10px}
+.balanceHeading label{white-space:nowrap}
+#lookHint{min-height:auto;margin-top:9px}
+#tuneNote{display:block;color:var(--green);margin-top:5px;font-weight:600}
+#looks:has(#tuneNote:not([hidden])) #lookHint{display:none}
+.checkTools,.actionRow,.confirmRow{display:flex;gap:10px;align-items:center;justify-content:center}
+.checkTools{min-height:34px;margin-top:4px}
+#readPanel{align-content:center}
+#checkTools[hidden]{display:flex!important;visibility:hidden}
+#carry{font-size:.73rem}
+#carry:not([hidden])~.maxMark{display:none}
+.enc{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:8px}
+.enc label{font-size:.87rem;display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:610}
+.encChoice,.toggles{display:grid;grid-template-columns:1fr 1fr;gap:8px 15px}
+.encChoice label{display:grid;gap:3px}
+.encChoice select{width:100%;padding:5px 7px;color:var(--ink);min-width:0}
+.enc input[type=checkbox]{width:17px;height:17px;accent-color:var(--green);margin:0;cursor:pointer;flex-shrink:0}
+.enc #padHint,.enc #encodingInfo{font-size:.79rem;line-height:1.5}
+.toggles{margin-block:1px}
+.enc #padHint{margin-left:24px}
+.caution{color:#934114}
+.actionRow{align-items:stretch}.actionRow .action{margin:0}
+#share{flex-shrink:0;padding-inline:17px;font-size:.95rem;border-radius:12px}
+#save.saveCaution,#allowSave{background:#a34912}
+#save.saveCaution:hover,#allowSave:hover{background:#81380b}
+.outputBox{display:grid;gap:8px}
+.exportLine{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.exportLine label{font-size:.91rem}
+.exportLine select{min-width:155px;background:#f5faf7;color:#26554a}
+#confirmDialog,#printDialog{width:min(92vw,456px)}
+.confirmRow{justify-content:flex-end;margin-top:22px;gap:14px}
+.confirmRow button{font-size:.9rem;min-height:42px;margin:0;width:auto;padding-inline:16px;border-radius:10px}
+#miniQr{display:none}
+#samples.uploaded{gap:10px}#samples.uploaded .thumb{width:min(17%,57px)}
+#samples.uploaded #load{min-height:53px;flex-direction:column;font-size:.77rem;line-height:1.25;gap:4px;white-space:nowrap}
+#samples.uploaded #load svg{height:17px}
+#padHint.caution{color:#8c4514}
+@media(min-width:761px){
+ .workspace{overflow:clip;align-items:start;background:linear-gradient(to right,#e5f1eb 51.69%,#fff 51.69%)}
+ .panel{background:#fff;align-self:stretch}
+ .preview{position:sticky;top:0;min-height:min(100%,100vh);align-self:start}
+ body[data-mode=easy] .panel{gap:15px}
+ body[data-mode=easy] #readPanel{min-height:96px}
+ body[data-mode=expert] .panel{gap:13px}
+ body[data-mode=expert] .preview{gap:14px;min-height:min(100%,calc(100vh - 8px))}
+ body[data-mode=expert] .paper{width:min(100%,max(280px,calc(100vh - 396px)),412px)}
+ body[data-mode=easy] .paper{width:min(100%,max(320px,calc(100vh - 375px)),428px)}
+}
+@media(min-width:761px) and (max-width:1020px){
+ .workspace{background:linear-gradient(to right,#e5f1eb 48.07%,#fff 48.07%)}
+ #samples.uploaded .thumb{width:16%}#samples.uploaded{gap:8px}
+ #autoTune{padding-inline:6px}.toggles{gap:6px;display:flex;flex-wrap:wrap;justify-content:space-between}
+ .enc label{font-size:.8rem}.encChoice{gap:10px}
+}
+@media(max-width:760px){
+ html{scroll-padding-top:103px}
+ #urlBlock{padding:11px 16px 14px}
+ .field{margin-top:5px;height:42px}
+ .preview,body[data-mode=easy] .preview,body[data-mode=expert] .preview{padding:12px;gap:10px}
+ .paper,body[data-mode=easy] .paper,body[data-mode=expert] .paper{width:min(100%,32vh,316px)}
+ #readPanel{gap:4px}.checkTools{gap:8px;margin-top:3px}
+ .panel,body[data-mode=easy] .panel{gap:14px}
+ #looks{width:100%;background:#f0f7f3;box-shadow:none}
+ #lookHint{min-height:unset}
+ #miniQr{display:flex;align-items:center;gap:12px;position:fixed;z-index:5;top:0;left:0;width:100%;background:#fafefcfa;border-bottom:1px solid #b3cec2;padding:5px max(12px,calc((100vw - 510px)/2));box-shadow:0 5px 16px #163a2d18;font-weight:630;color:var(--green);font-size:.81rem;text-align:left}
+ #miniCanvas{height:82px;width:82px;border-radius:6px;border:1px solid var(--line)}#miniQr span:last-child{margin-left:auto;white-space:nowrap}
+ .enc label{font-size:.82rem}.encChoice,.toggles{gap:6px 10px}
+ #samples.uploaded .thumb{width:16.5%}#samples.uploaded{gap:8px}
+ .lightBtn{font-size:.82rem}
+ .balanceHeading,.checkTools{flex-wrap:wrap}
+}
+@media(max-width:401px){
+ .toggles{display:flex;flex-wrap:wrap;gap:9px}
+ #urlBlock{padding:10px 12px 12px}#samples.uploaded .thumb{width:16%}
+ #samples.uploaded #load{font-size:.76rem;min-height:44px}#samples.uploaded{gap:7px}
+ #autoTune{padding-inline:7px;margin-left:2px}
+ #carry{font-size:.7rem}#looks{padding-inline:11px}
+ .encChoice select{font-size:.78rem;padding-inline:3px}
+ .encChoice label{font-size:.78rem}
+ .exportLine select{min-width:145px}
+ #miniQr{font-size:.77rem}
+ .checkTools{gap:5px}.checkTools .lightBtn{font-size:.77rem;padding-inline:8px}
+ .confirmRow{gap:9px}.confirmRow button{padding-inline:11px}
+ #urlBlock .pair{gap:2px 5px}#bytes{font-size:.72rem}
+}
+@media(max-width:345px){#samples.uploaded #load span{display:none}#samples.uploaded #load svg{display:block}#carry{display:none}#version{font-size:.72rem}.encChoice{grid-template-columns:1.1fr 1fr}}
 </style></head>
 <body data-mode="easy">
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -223,7 +349,7 @@ footer .credit{margin-left:auto;gap:8px;white-space:nowrap}footer .credit strong
 <header><div class="shell pair"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#006850"><path fill-rule="evenodd" d="M1 1h13v13H1z M5 5v5h5V5z M1 18h13v13H1z M5 22v5h5v-5z M18 18h13v13H18z M22 22v5h5v-5z"/><path fill="#f06440" d="M18 14Q16-1 31 1Q32 16 18 14"/></g></svg>Dotleaf</div>
 <div class="modes" id="modes" role="group" aria-label="操作モード">
 <button type="button" data-mode="easy" aria-pressed="true">簡単モード</button>
-<button type="button" data-mode="expert" aria-pressed="false">専門家モード</button></div>
+<button type="button" data-mode="expert" aria-pressed="false">発展モード</button></div>
 <button type="button" class="more" id="how"><svg><use href="#help"/></svg>仕組みを見る</button></div></header>
 <main class="shell" aria-label="Dotleaf">
 
@@ -243,24 +369,27 @@ footer .credit{margin-left:auto;gap:8px;white-space:nowrap}footer .credit strong
 <div id="readPanel">
 <div id="legend" hidden><b><i></i>RS符号語</b><b><i></i>BCH符号のビット</b><br>元画像に戻したセルを表示しています</div>
 <div id="summary" hidden></div>
-<div class="readings" role="status" aria-live="polite"><div class="status" id="status" data-tone="idle"><svg><use id="statusIcon" href="#info"/></svg><span id="result">プレビューを準備中</span></div><p id="detail">画像入りQRの読み取りテスト</p></div><button class="inspect" id="inspect" disabled>訂正数の内訳を見る</button></div>
+<div class="readings" role="status" aria-live="polite"><div class="status" id="status" data-tone="idle"><svg><use id="statusIcon" href="#info"/></svg><span id="result">プレビューを準備中</span></div><p id="detail">画像入りQRの読み取りテスト</p></div><button class="inspect" id="inspect" disabled>訂正数の内訳を見る</button>
+<div class="checkTools" id="checkTools" hidden>
+<button id="cameraTest" class="lightBtn" disabled><svg viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4q1 0 1 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 1-2Z"/><circle cx="12" cy="13" r="4"/></svg>撮影テスト</button>
+<button id="paperTest" class="lightBtn">印刷の目安</button></div></div>
 </div>
 <div class="panel">
-<div><div class="pair"><label id="payloadLabel" for="payload">URL またはテキスト</label><span class="meta" id="bytes"></span></div>
-<div class="field"><svg viewBox="0 0 24 24"><path d="m9.5 14.5 5-5m-7 1-2.8 2.8a4.3 4.3 0 1 0 6 6l2.8-2.8m3-3 2.8-2.8a4.3 4.3 0 1 0-6-6L10.5 7.5"/></svg><input id="payload" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="https://example.com/" placeholder="https://example.com/" aria-describedby="bytes"><button class="iconBtn" id="erase" aria-label="入力を消す"><svg><use href="#cross"/></svg></button></div></div>
-<div><div class="pair"><span class="heading">背景画像</span><span class="meta" id="picLabel">きのこ</span></div>
-<div class="sample" id="samples" role="group" aria-label="背景画像"><button class="row load" id="load"><svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg><span>画像を選択<span class="end"></span></span></button></div>
+<div id="urlBlock"><div class="pair"><label id="payloadLabel" for="payload">URL またはテキスト</label><span class="example" id="exampleHint">見本のURL</span><span class="meta" id="bytes"></span></div>
+<div class="field"><svg viewBox="0 0 24 24"><path d="m9.5 14.5 5-5m-7 1-2.8 2.8a4.3 4.3 0 1 0 6 6l2.8-2.8m3-3 2.8-2.8a4.3 4.3 0 1 0-6-6L10.5 7.5"/></svg><input id="payload" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="https://example.com/" placeholder="https://example.com/" aria-describedby="exampleHint bytes"><button class="iconBtn" id="erase" aria-label="入力を消す"><svg><use href="#cross"/></svg></button></div></div>
+<div id="imageBlock"><div class="pair"><span class="heading">背景画像</span><span class="meta" id="picLabel">きのこ</span></div>
+<div class="sample" id="samples" role="group" aria-label="背景画像"><button type="button" class="thumb" hidden id="myThumb" aria-label="選択した画像を使う" aria-pressed="false"></button><button class="row load" id="load" aria-label="画像を選択"><svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg><span>画像を選択<span class="end"></span></span></button></div>
 <input id="file" type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/gif" hidden>
 <div class="uploadAlert" id="uploadError" role="alert" hidden></div>
 <div class="crop" id="crop" hidden><div class="pair"><label for="zoom">倍率</label><input type="range" min="100" max="300" step="5" value="100" id="zoom"><output for="zoom" id="zoomVal"></output><button id="resetPos" class="iconBtn" title="位置と倍率を戻す" aria-label="位置と倍率を戻す"><svg><use href="#restartIcon"/></svg></button></div><p class="meta">プレビューをドラッグして位置を調整できます。</p></div>
 </div>
 <div id="looks" class="simpleOnly">
 <div class="pair balanceHeading"><label for="balance">仕上がり</label>
-<div class="row"><span id="carry" hidden>専門家の設定</span><output id="balanceVal" for="balance">50</output><span class="maxMark">/ 100</span></div></div>
+<button id="autoTune" class="lightBtn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 3 2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM19 2v5m-2.5-2.5h5M18 16v5m-2.5-2.5h5"/></svg>おまかせ</button><div class="row"><span id="carry" hidden>発展モードの設定</span><output id="balanceVal" for="balance">50</output><span class="maxMark">/ 100</span></div></div>
 <input id="balance" type="range" min="0" max="100" step="1" value="50" aria-describedby="balanceEnds lookHint">
 <div class="pair" id="balanceEnds"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V4a1 1 0 0 1 1-1h4m8 0h4a1 1 0 0 1 1 1v4m0 8v4a1 1 0 0 1-1 1h-4m-8 0H4a1 1 0 0 1-1-1v-4M2 12h20M7 7v2m5-2v2m5-2v2M7 15v2m5-2v2m5-2v2"/></svg>読みやすさ優先</span>
 <span>絵を優先<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3" width="19" height="18" rx="3"/><circle cx="8" cy="8.5" r="1.6"/><path d="m3 18 5-5 3 3 5-6 5 6"/></svg></span></div>
-<p id="lookHint" class="meta"></p>
+<p id="lookHint" class="meta"></p><span hidden class="meta" aria-live="polite" id="tuneNote"></span>
 </div>
 <div class="tune">
 <div class="pair"><span class="heading" id="shapeLabel">ドットの形</span><div id="shapes" class="choice" role="group" aria-label="ドットの形"><button data-shape="square" aria-pressed="true"><i class="shape"></i>四角</button><button data-shape="circle" aria-pressed="false"><i class="shape round"></i>丸</button></div></div>
@@ -270,24 +399,45 @@ footer .credit{margin-left:auto;gap:8px;white-space:nowrap}footer .credit strong
 <div class="range"><div class="pair"><label for="finder">三隅のなじみ</label><output for="finder" id="finderVal"></output></div><input id="finder" type="range" min="0" max="100" step="1" value="85"></div>
 <div class="range"><div class="pair"><label for="bch">BCH部のなじみ</label><output for="bch" id="bchVal"></output></div><input id="bch" type="range" min="0" max="100" step="1" value="85"></div>
 </div></div>
+<section class="technical enc">
+<div class="encChoice"><label>細かさの下限<select id="version"></select></label><label>誤り訂正レベル<select id="ecc">
+<option value="H">H ・ 高</option><option value="Q">Q</option><option value="M">M</option><option value="L">L ・ 低</option></select></label></div>
+<p class="meta" id="encodingInfo"></p>
+<div class="toggles"><label><input id="colorDots" type="checkbox" checked>背景色をドットに反映</label>
+<label><input id="centerWeight" type="checkbox">画像の中央を重視</label></div>
+<label><input id="padArt" type="checkbox">埋め草を絵に合わせる <span class="experiment">実験</span></label>
+<p class="meta" id="padHint">規格で定められた埋め草を使います。</p>
+</section>
 <section class="budget">
 <div class="pair"><span class="heading">訂正能力を使って原画を残す</span><button id="zero" type="button">使用しない</button></div>
 <div class="range"><div class="pair"><label for="rate">RS訂正能力の使用上限</label><output for="rate" id="rateVal"></output></div><input id="rate" type="range" min="0" max="100" step="1" value="0" aria-describedby="usage"><div id="usage" class="meta"></div></div>
 <div class="pair limit"><div><span class="bitLabel">BCHの変更上限</span><div class="meta">各コピーあたりのビット数</div></div><div class="choice" id="bitChoices" role="group" aria-label="BCHの各コピーで変更するビット数の上限"><button data-bits="0" aria-pressed="true">0</button><button data-bits="1" aria-pressed="false">1</button><button data-bits="2" aria-pressed="false">2</button><button data-bits="3" aria-pressed="false">3</button></div><input type="hidden" id="bits" value="0"></div>
 <div class="meta caution" id="risk" hidden></div>
 </section>
-<div><button class="action" id="save" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span id="saveLabel">PNGで保存</span></button><div class="mini"><span id="spec"></span><button id="reset">調整をリセット</button></div></div>
+<div class="outputBox">
+<div class="exportLine"><label for="resolution">PNGサイズ</label><select id="resolution" disabled><option value="1" selected>標準</option><option value="0.5">小</option><option value="2">高精細</option></select></div>
+<p class="meta" id="exportNote" hidden></p>
+<div class="actionRow"><button class="action" id="save" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span id="saveLabel">PNGで保存</span></button><button class="lightBtn" id="share" hidden disabled><svg viewBox="0 0 24 24"><path d="M12 15V2M7 7l5-5 5 5M6 11H3v10h18V11h-3"/></svg>共有</button></div><div class="mini"><span id="spec"></span><button id="reset">調整をリセット</button></div></div>
 </div>
 </section>
 <p class="note"><svg><use href="#info"/></svg><span id="bottomNote"></span></p>
 </main>
 <footer class="shell"><span><svg aria-hidden="true"><use href="#lock"/></svg>画像と入力内容は端末内で処理します</span><span class="credit">制作 <strong>R.S</strong></span></footer>
+<button type="button" id="miniQr" hidden aria-label="プレビューに戻る"><canvas height="192" width="192" id="miniCanvas"></canvas><span id="miniText"></span><span>上へ ↑</span></button>
+<dialog id="printDialog" aria-labelledby="printTitle">
+<div class="pair"><h2 id="printTitle">印刷の目安</h2><button class="iconBtn" id="closePrint" aria-label="閉じる"><svg><use href="#cross"/></svg></button></div>
+<p id="printIntro"></p><p id="printDetails"></p><p class="fine">白い余白は四辺に残します。画面での読み取りから最小印刷サイズは決められません。紙質やカメラ、撮影距離によって変わるので、使う大きさで試し刷りしてください。</p></dialog>
+<dialog id="cameraDialog" aria-labelledby="cameraTitle"><div class="pair"><h2 id="cameraTitle">撮影テスト</h2><button class="iconBtn" id="closeCamera" aria-label="閉じる"><svg><use href="#cross"/></svg></button></div><div id="cameraResults"></div></dialog>
+<dialog id="confirmDialog" aria-labelledby="saveTitle"><div class="pair"><h2 id="saveTitle">保存前の確認</h2><button class="iconBtn" id="cancelSave" aria-label="閉じる"><svg><use href="#cross"/></svg></button></div><div id="saveWarnings"></div><div class="confirmRow"><button class="lightBtn" id="backToEdit" autofocus>編集に戻る</button><button class="action" id="allowSave">このまま保存</button></div></dialog>
 <dialog id="explain"><div class="pair"><h2>なぜ絵があっても読めるの？</h2><button class="iconBtn" id="close" aria-label="閉じる"><svg><use href="#cross"/></svg></button></div>
-<p>読み取りソフトの中には、格子を見つけて、各マスの中心付近の明暗から白黒を判定するものがあります。この特性を利用して、中央にドットを残し、その周りに絵を見せています。</p>
+<p>読み取りソフトの中には、格子を見つけて、各マスの中心付近の明暗から白黒を判定するものがあります。この特性を利用して、中央にドットを残し、その周りに絵を見せています。背景色を反映すると、各画素の色を生かしながら、暗いドットは黒に、明るいドットは白に近づけます。</p>
+<p class="fine">中央を重視すると、マスクの比較と原画に戻す場所の選択で、絵の中央の誤差に外周の最大5倍の重みを付けます。</p>
 <div class="demo"><div><canvas id="d0" width="300" height="300"></canvas>元画像</div><div><canvas id="d1" width="300" height="300"></canvas>通常のQR</div><div><canvas id="d2" width="300" height="300"></canvas>画像入り</div></div>
 <p id="insight"></p>
 <p>三隅の位置検出パターンは、中央を通る暗・明・暗・明・暗の幅を 1：1：3：1：1 に保ち、背景の色を取り込んで角を丸めます。分離帯、位置合わせ、タイミング模様も明暗を保って着色し、外側の4マスは白のままです。</p>
-<p class="fine">「BCH部のなじみ」は形式情報と、バージョン7以上の型番情報に適用されます。各セルの中心は通常のドットより広めに確保します。両方の「なじみ」を0にし、訂正能力を「使用しない」、マスクを「従来の自動選択」にすると従来の描画に戻ります。</p>
+<p class="fine">「BCH部のなじみ」は形式情報と、バージョン7以上の型番情報に適用されます。各セルの中心は通常のドットより広めに確保します。背景色の反映をオフにすると、データ部のドットを白黒に戻せます。</p>
+<p class="fine"><b>細かさと訂正レベル</b>　入力が収まりきらないときは、指定した下限から自動でマス数を増やします。顔を中央に置くなら、中央に位置合わせ模様がない41マス（V6）や73マス（V14）が候補です。レベルをHからLに下げると、同じマス数でも多くのデータを入れられますが、誤りに対する余裕が減ります。</p>
+<p class="fine"><b>埋め草の調整（実験）</b>　終端とバイト境界までのビットを残し、後ろの埋め草を各マスクに合わせて選びます。絵の明暗に合わせてからRS符号を作り直すので、この処理自体は誤り訂正能力を使いません。規格で指定された値から外れるため、機器によっては読めません。</p>
 <p class="fine"><b>マスク</b>　QRコードの白黒の配置を変える8通りの規則です。マスク番号を含む形式情報を両方とも再計算するので、マスクの変更自体は訂正能力を使いません。「8種を比較」で、読み取りと画質を確認できます。自動選択は画像入りQRを対象とし、「通常のQR」には同じマスクで絵を重ねる前の状態を表示します。</p>
 <p class="fine"><b>RSの使い方</b>　1語は8ビットです。1語の中で何ビット変わっても、RS復号では1語分の誤りです。各ブロックで、元画像とのRGB二乗誤差が大きい語から8セルずつ元の画素に戻します。上限は ⌊使用率 × ⌊パリティ語数 ÷ 2⌋⌋ で、データ語とパリティ語の両方が対象です。</p>
 <p class="fine"><b>BCHの使い方</b>　RSとは独立に、形式情報と型番情報をそれぞれ2か所に分けて扱います。各コピーで0〜3ビット分を選んで原画に戻せます。位置検出やタイミングの模様は、原画に戻す対象から外しています。</p>
@@ -298,8 +448,8 @@ footer .credit{margin-left:auto;gap:8px;white-space:nowrap}footer .credit strong
 <ol class="steps">
 <li><b>開いてほしいページのURLを貼ります。</b><br>最初のURLは見本です。短い文章も入れられます。</li>
 <li><b>背景にする画像を選びます。</b><br>お手持ちの写真は正方形に切り取ります。画像を拡大したり、指やマウスで動かしたりできます。</li>
-<li><b>バーで仕上がりを調整します。</b><br>左に動かすと読み取りやすく、右に動かすと絵がくっきりします。迷ったら中央の50から始めてください。手を離すと8通りの模様を比べ、読み取りやすく絵に近いものを選びます。</li>
-<li><b>読み取れるか確かめて保存します。</b><br>保存する大きさと、縮小した2つの大きさで読み取りを確認します。最後にご自身のスマホで、目的のページが開くか確かめてください。</li>
+<li><b>バーで仕上がりを調整します。</b><br>左に動かすと読み取りやすく、右に動かすと絵がくっきりします。「おまかせ」は、3サイズで読める範囲で絵がよく見える設定を探します。手を離すと8通りの模様を比べ、読み取りやすく絵に近いものを選びます。</li>
+<li><b>読み取れるか確かめて保存します。</b><br>標準サイズと、縮小した2つの大きさで読み取りを確認します。「撮影テスト」でぼかしや傾きの影響も試せます。最後にご自身のスマホで、目的のページが開くか確かめてください。</li>
 </ol>
 <p class="fine">写真と入力内容はこの端末で処理します。保存したQRコードを人に見せると、入力した内容も相手に伝わります。</p></dialog>
 <dialog id="maskDialog" aria-labelledby="compareHeading">
@@ -308,7 +458,7 @@ footer .credit{margin-left:auto;gap:8px;white-space:nowrap}footer .credit strong
 <div id="maskList" role="group" aria-label="クリックしてマスクを固定"></div>
 <div class="pair maskActions"><button id="useLegacy">従来の選択に戻す</button><button id="useBest">画像に合わせて自動選択</button></div>
 <p class="fine" id="maskScale"></p>
-<p class="fine">同じRS・BCH上限で原画に戻す位置を各マスクごとに選び直します。自動選択では読み取り成功数を優先し、同数なら原画とのRGB平均二乗誤差（MSE）が小さい順に選びます。白い余白は比較から除きます。</p>
+<p class="fine">同じRS・BCH上限で原画に戻す位置を各マスクごとに選び直します。自動選択は読み取り成功数を優先し、同数なら原画との平均二乗誤差が小さい方を選びます。MSEは各画素のRGBを均等に、WMSEは中央ほど重く評価します。白い余白は除きます。</p>
 <p class="fine">規格ではシンボル全体の失点が最小のマスクを選びます。画像優先や手動指定では、その選択と異なる場合があります。「従来」は以前の生成ライブラリによる自動選択です。</p>
 </dialog>
 <dialog id="stats"><div class="pair"><h2>訂正数の内訳</h2><button id="closeStats" class="iconBtn" aria-label="内訳を閉じる"><svg><use href="#cross"/></svg></button></div>
@@ -321,7 +471,8 @@ footer .credit{margin-left:auto;gap:8px;white-space:nowrap}footer .credit strong
 <script>/* qrcode-generator, https://github.com/kazuhikoarase/qrcode-generator
 js/dist/qrcode.js, blob df13f829bf41f36b82f0ed85751ed3b4c39cfeb8.
 Local modifications: expose function modules, interleave ownership, per-bit locations
-and block sizes, set a minimum version for the artwork, and export final mask variants.
+and block sizes, select a minimum version, export mask variants and optionally
+choose image-dependent pad codewords before recalculating error correction.
 MIT License
 
 Copyright (c) 2009 Kazuhiko Arase
@@ -383,6 +534,9 @@ var qrcode = function() {
     var _moduleCount = 0;
     var _dataCache = null;
     var _dataList = [];
+    // Original, non-interleaved data (including the terminator and byte alignment).
+    let standardData, padStart, dataOrder;
+    const generatorPolys = new Map();
 
     var _this = {};
 
@@ -584,7 +738,15 @@ var qrcode = function() {
               var dark = false;
 
               if (byteIndex < data.length) {
-                if (wordAt) wordAt[row * _moduleCount + col - c] = byteIndex;
+                if (wordAt) {
+                  const cell = row * _moduleCount + col - c;
+                  wordAt[cell] = byteIndex;
+                  // Interleaved data words may belong to different-length blocks.
+                  // Omit parity and remainder bits from the image-controlled cells.
+                  if (byteIndex < dataOrder.length && dataOrder[byteIndex] >= padStart) {
+                    _this.padCells[8 * (dataOrder[byteIndex] - padStart) + bitIndex] = cell;
+                  }
+                }
                 dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
               }
 
@@ -623,6 +785,7 @@ var qrcode = function() {
       var maxEcCount = 0;
 
       var dcdata = new Array(rsBlocks.length);
+      const blockStart = new Uint16Array(rsBlocks.length);
       var ecdata = new Array(rsBlocks.length);
 
       for (var r = 0; r < rsBlocks.length; r += 1) {
@@ -633,6 +796,7 @@ var qrcode = function() {
         maxDcCount = Math.max(maxDcCount, dcCount);
         maxEcCount = Math.max(maxEcCount, ecCount);
 
+        blockStart[r] = offset;
         dcdata[r] = new Array(dcCount);
 
         for (var i = 0; i < dcdata[r].length; i += 1) {
@@ -640,7 +804,8 @@ var qrcode = function() {
         }
         offset += dcCount;
 
-        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        if (!generatorPolys.has(ecCount)) generatorPolys.set(ecCount, QRUtil.getErrorCorrectPolynomial(ecCount));
+        var rsPoly = generatorPolys.get(ecCount);
         var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
 
         var modPoly = rawPoly.mod(rsPoly);
@@ -666,6 +831,7 @@ var qrcode = function() {
         for (var r = 0; r < rsBlocks.length; r += 1) {
           if (i < dcdata[r].length) {
             _this.owner[index] = r;
+            dataOrder[index] = blockStart[r] + i;
             data[index] = dcdata[r][i];
             index += 1;
           }
@@ -722,7 +888,11 @@ var qrcode = function() {
         buffer.putBit(false);
       }
 
-      // padding
+      // Leave every bit through the end indicator and byte alignment intact.
+      padStart = buffer.getLengthInBits() / 8;
+      _this.padCount = totalDataCount - padStart;
+      _this.padCells = new Uint16Array(_this.padCount * 8);
+      dataOrder = new Uint16Array(totalDataCount);
       while (true) {
 
         if (buffer.getLengthInBits() >= totalDataCount * 8) {
@@ -736,6 +906,7 @@ var qrcode = function() {
         buffer.put(PAD1, 8);
       }
 
+      standardData = buffer.getBuffer().slice();
       return createBytes(buffer, rsBlocks);
     };
 
@@ -777,9 +948,9 @@ var qrcode = function() {
       return _moduleCount;
     };
 
-    _this.make = function() {
+    _this.make = function(minVersion = 6) {
       if (_typeNumber < 1) {
-        var typeNumber = 6; // Local addition: keep a minimum grid of 41 by 41 for artwork.
+        var typeNumber = minVersion; // Minimum artwork grid, raised as needed.
 
         for (; typeNumber < 40; typeNumber++) {
           var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
@@ -809,16 +980,30 @@ var qrcode = function() {
       makeImpl(false,_this.autoMask);
     };
 
-    // Reuse the byte stream, rerun actual format generation for each candidate.
-    _this.finalVariants = function(){
-      const snapshots=[];
-      for(let mask=0;mask<8;mask++){
-        makeImpl(false,mask);
-        const matrix=_modules;
-        snapshots.push({mask, getModuleCount:()=>matrix.length, isDark:(r,c)=>matrix[r][c],
-          fixed:_this.fixed,wordAt:_this.wordAt,owner:_this.owner,rsBlocks:_this.rsBlocks});
+    // Nonstandard padding is opt-in. Undo each mask at the target cells, then
+    // regenerate the RS parity for these data, never editing a finished code.
+    _this.finalVariants = function(desired){
+      const snapshots=[], standard=_dataCache;
+      try {
+        for(let mask=0;mask<8;mask++){
+          if(desired && _this.padCount){
+            const bits=_this.padCells, bytes=standardData.slice(), flip=QRUtil.getMaskFunction(mask);
+            bytes.fill(0,padStart);
+            for(let i=0;i<bits.length;i++){
+              const p=bits[i], y=Math.floor(p/_moduleCount), x=p%_moduleCount;
+              if(Boolean(desired[p])!==flip(y,x))bytes[padStart+(i>>3)]|=1<<(i&7);
+            }
+            _dataCache=createBytes({getBuffer:()=>bytes},_this.rsBlocks);
+          }
+          makeImpl(false,mask);
+          const matrix=_modules;
+          snapshots.push({mask, getModuleCount:()=>matrix.length, isDark:(r,c)=>matrix[r][c],
+            fixed:_this.fixed,wordAt:_this.wordAt,owner:_this.owner,rsBlocks:_this.rsBlocks});
+        }
+      } finally {
+        _dataCache=standard;
+        makeImpl(false,_this.autoMask);
       }
-      makeImpl(false,_this.autoMask);
       return snapshots;
     };
     _this.createTableTag = function(cellSize, margin) {
@@ -13041,7 +13226,8 @@ const illustrations = [
 ].map(([label,body])=>({label,url:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 600 600">'+body+'</svg>')}));</script>
 <script>'use strict';
 const $=id=>document.getElementById(id), makeCanvas=()=>document.createElement('canvas');
-const display=$('display'), art=makeCanvas(), plain=makeCanvas(), original=makeCanvas(), probe=makeCanvas();
+const display=$('display'),art=makeCanvas(),plain=makeCanvas(),probe=makeCanvas();
+let original=makeCanvas();
 const payload=$('payload'), size=$('size'), strength=$('strength'), zoom=$('zoom');
 const defaultValue=payload.value;
 let grid=null, bytes=0, activeText=null, unit=24, n=41, dim=1176, side=984, start=96;
@@ -13059,26 +13245,63 @@ function sizeCanvas(canvas,s){
   if(canvas.width!==s || canvas.height!==s) canvas.width=canvas.height=s;
   return canvas.getContext('2d',{willReadFrequently:canvas===art||canvas===original||canvas===trialArt});
 }
+// Size of a single Byte segment in version 40, in UTF-8 bytes.
+const byteLimits={H:1273,Q:1663,M:2331,L:2953};
+let encoder=null,encodingKey='',paddingKey=null,byteLimit=1273;
 function getCode(){
-  const text=payload.value;
-  if(text===activeText)return;
-  activeText=text;variants=[];searchCache=null;lastPreviewMask=null;
-  grid=null;
+  const text=payload.value, level=$('ecc').value;
+  const minimum=Math.max(6, Math.min(40, Math.trunc(+$('version').value)||6));
+  const key=JSON.stringify([text,level,minimum]);
+  if(key===encodingKey)return;
+  encodingKey=key;activeText=text;variants=[];searchCache=null;lastPreviewMask=null;
+  encoder=null;paddingKey=null;grid=null;
   bytes=new TextEncoder().encode(text).length;
-  $('bytes').textContent=bytes+' / 1273 B';
+  byteLimit=byteLimits[level];
+  $('bytes').textContent=bytes+' / '+byteLimit+' B';
   $('erase').disabled=!text;
-  if(text.trim() && bytes<=1273){
+  if(text.trim() && bytes<=byteLimit){
     try{
-      const q=qrcode(0,'H');q.addData(text,'Byte');q.make();
-      legacyID=q.autoMask;
-      variants=q.finalVariants();
-      variants.forEach(indexQR);
-      grid=variants[legacyID];
-    }catch(e){grid=null;}
+      const q=qrcode(0,level);q.addData(text,'Byte');q.make(minimum);
+      legacyID=q.autoMask;encoder=q;
+    }catch(e){encoder=null;}
   }
-  n=grid?grid.getModuleCount():41;
+  n=encoder?encoder.getModuleCount():41;
   unit=Math.max(8,2*Math.round(588/(n+8)));
   start=4*unit; side=n*unit; dim=side+2*start;
+}
+function syncArtPadding(){
+  const info=$('encodingInfo');
+  if(!encoder){info.textContent='入力すると、マス数と埋め草の量を表示します。';return;}
+  const v=(n-17)/4, free=encoder.padCount, use=$('padArt').checked&&free>0;
+  const key=use?photoKey:'standard';
+  if(paddingKey!==key && !(drag&&use&&variants.length)){
+    let target;
+    if(use){
+      // Sample the central part of each free cell, where the QR dot is drawn.
+      target=new Uint8Array(n*n);
+      const inset=Math.floor(unit*.2), count=(unit-2*inset)**2;
+      for(const p of encoder.padCells){
+        const left=p%n*unit+inset, top=Math.floor(p/n)*unit+inset;
+        let sum=0;
+        for(let y=0;y<unit-2*inset;y++){
+          let k=((top+y)*side+left)*4;
+          for(let x=0;x<unit-2*inset;x++,k+=4)
+            sum+=299*sourcePixels[k]+587*sourcePixels[k+1]+114*sourcePixels[k+2];
+        }
+        target[p]=sum<127500*count?1:0;
+      }
+    }
+    variants=encoder.finalVariants(target);
+    variants.forEach(indexQR);
+    grid=variants[legacyID];
+    paddingKey=key;searchCache=null;
+  }
+  const mid= Math.floor(n/2);
+  const centered=grid.fixed[mid][mid];
+  info.textContent='V'+v+'（'+n+' × '+n+'）・レベル '+$('ecc').value+
+    ' ・ 埋め草 '+free+' / '+encoder.owner.length+' 語'+
+    (use?'（画像に合わせて再符号化）':free?'（規格値）':'（空きなし）')+
+    (centered?'。中央に位置合わせ模様があります。顔に重なるときは画像を少しずらしてください。':'');
 }
 function drawBackground(){
   const c=sizeCanvas(original,side), img=background;
@@ -13163,6 +13386,22 @@ function paintFunctions(frame,source,grid,cfg){
     }
   }
 }
+// A smooth radial weight, normalized to mean one for comparable MSE units.
+let cachedCenterWeights=null;
+function centerWeights(){
+  if(!$('centerWeight').checked)return null;
+  if(cachedCenterWeights?.length===n*n)return cachedCenterWeights;
+  const w=new Float64Array(n*n);
+  let sum=0;
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    const dx=(2*x+1)/n-1,dy=(2*y+1)/n-1;
+    w[y*n+x]=1+4*Math.max(0,1-dx*dx-dy*dy)**3;
+    sum+=w[y*n+x];
+  }
+  for(let i=0;i<w.length;i++)w[i]*=w.length/sum;
+  return cachedCenterWeights=w;
+}
+const errorName=()=>$('centerWeight').checked?'重み付きRGB誤差':'RGB誤差';
 // The gain for a set of restored cells is its exact drop in squared RGB error.
 // A whole RS byte costs at most one symbol error, even if every bit changes.
 function restore(frame,source,grid,cfg){
@@ -13173,7 +13412,7 @@ function restore(frame,source,grid,cfg){
   const rs=groups.map(()=>0), bch=copies.map(()=>0);
   let gain=0, initial=0;
   { // The initial score is needed even for zero intentional errors.
-    const scores=new Float64Array(cells.length);
+    const scores=new Float64Array(cells.length),weights=centerWeights();
     for(let i=0;i<cells.length;i++){
       const col=i%n*unit,row=Math.floor(i/n)*unit;
       let s=0;
@@ -13184,6 +13423,7 @@ function restore(frame,source,grid,cfg){
           s+=r*r+g*g+b*b;
         }
       }
+      if(weights)s*=weights[i];
       scores[i]=s;initial+=s;
     }
     const wordScores=words.map(indices=>indices.reduce((sum,i)=>sum+scores[i],0));
@@ -13213,14 +13453,39 @@ function restore(frame,source,grid,cfg){
 }
 let plan=null,readings=[];
 const overlay=makeCanvas();
-function compose(grid,plain,art,source,cfg,showMap){
+// The same antialiased dot footprint applies to every data cell.
+// Interpolate toward black/white in sRGB, retaining the local hue. A tighter
+// luminance bound gives small dots more contrast after resampling.
+function colorDataDots(out,source,grid,cfg){
+  const mix=cfg.strength/100,limit=Math.max(24,Math.min(64,56+(cfg.size-58)*1.75));
+  const radius=unit*cfg.size/200,offset=[],coverage=[];
+  for(let v=0;v<unit;v++)for(let u=0;u<unit;u++){
+    const dx=Math.abs(u+.5-unit/2),dy=Math.abs(v+.5-unit/2);
+    const a=radius+.5;
+    const k=shape==='circle'?Math.min(1,a-Math.sqrt(dx*dx+dy*dy)):
+      Math.min(1,Math.max(0,a-dx))*Math.min(1,Math.max(0,a-dy));
+    if(k>0){offset.push(4*(v*side+u));coverage.push(k);}
+  }
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    if(grid.fixed[y][x])continue;
+    const white=grid.isDark(y,x)?0:255,base=4*unit*(y*side+x);
+    for(let i=0;i<offset.length;i++){
+      const p=base+offset[i],r=source[p]-white,g=source[p+1]-white,b=source[p+2]-white;
+      const luma=Math.abs(.2126*r+.7152*g+.0722*b);
+      if(luma*mix<=limit)continue;
+      const t=mix+(limit/luma-mix)*coverage[i];
+      out[p]=white+t*r;out[p+1]=white+t*g;out[p+2]=white+t*b;
+    }
+  }
+}
+function compose(grid,plain,art,source,cfg,showMap,fixedRestores=null){
   const c=sizeCanvas(art,dim);
   c.drawImage(plain,0,0);
   c.save();c.translate(start,start);
   c.globalAlpha=cfg.strength/100;
   c.drawImage(original,0,0);
   c.globalAlpha=1;
-  const width=unit*cfg.size/100;
+  const width=unit*cfg.size/100, tintDots=$('colorDots').checked&&cfg.strength>0;
   for(const dark of [false,true]){
     c.fillStyle=dark?'#000':'#fff';
     c.beginPath();
@@ -13229,7 +13494,8 @@ function compose(grid,plain,art,source,cfg,showMap){
       const u=x*unit,v=y*unit;
       if(grid.fixed[y][x]){
         c.fillRect(u,v,unit,unit);
-      }else if(shape==='circle'){
+      }else if(tintDots)continue;
+      else if(shape==='circle'){
         const cx=u+unit/2,cy=v+unit/2;
         c.moveTo(cx+width/2,cy);c.arc(cx,cy,width/2,0,2*Math.PI);
       }else{
@@ -13241,7 +13507,19 @@ function compose(grid,plain,art,source,cfg,showMap){
   }
   c.restore();
   const frame=c.getImageData(start,start,side,side);
+  if(tintDots)colorDataDots(frame.data,source,grid,cfg);
   paintFunctions(frame,source,grid,cfg);
+  if(fixedRestores){
+    for(let i=0;i<fixedRestores.length;i++){
+      if(!fixedRestores[i])continue;
+      const col=i%n*unit,row=Math.floor(i/n)*unit;
+      for(let y=row;y<row+unit;y++){
+        const p=(side*y+col)*4;
+        frame.data.set(source.subarray(p,p+4*unit),p);
+      }
+    }
+    c.putImageData(frame,start,start);return;
+  }
   const plan=restore(frame,source,grid,cfg);
   c.putImageData(frame,start,start);
   if(showMap){
@@ -13323,7 +13601,7 @@ const previewPlain=makeCanvas(), trialArt=makeCanvas();
 const currentMode=()=>$('maskMode').value;
 const binary=i=>i.toString(2).padStart(3,'0');
 function scoreKey(){
-  return JSON.stringify([activeText,pickNo,zoom.value,offsetX,offsetY,shape,parameters()]);
+  return JSON.stringify([$('ecc').value,$('version').value,$('padArt').checked,$('colorDots').checked,$('centerWeight').checked,activeText,pickNo,zoom.value,offsetX,offsetY,shape,parameters()]);
 }
 function drawPlain(q,canvas){
   const c=sizeCanvas(canvas,dim);
@@ -13370,9 +13648,9 @@ function compareToLegacy(id){
   if(id===legacyID)return '従来と同じマスク';
   const base=rows[legacyID].sse,err=rows[id].sse;
   const change=base?(err-base)/base*100:null;
-  if(err===base)return '従来と同じRGB誤差';
-  if(!base)return '従来のRGB誤差はゼロ';
-  return '従来 #'+legacyID+' 比でRGB誤差 '+Math.abs(change).toFixed(2)+'% '+(err<base?'減':'増');
+  if(err===base)return '従来と同じ'+errorName();
+  if(!base)return '従来の'+errorName()+'はゼロ';
+  return '従来 #'+legacyID+' 比で'+errorName()+' '+Math.abs(change).toFixed(2)+'% '+(err<base?'減':'増');
 }
 function describeMask(){
   const id=selectedID();
@@ -13389,10 +13667,10 @@ function populateMasks(){
     b.type='button';b.dataset.pick=String(r.id);
     const tag=r.id===winner?(r.id===legacyID?'自動・従来':'自動'):r.id===legacyID?'従来':'';
     b.setAttribute('aria-pressed',String(selectedID()===r.id));
-    b.setAttribute('aria-label','マスク '+r.id+' に固定、平均二乗誤差 '+r.mse.toFixed(1)+'、読み取り成功 '+r.hits+' 回');
+    b.setAttribute('aria-label','マスク '+r.id+' に固定、'+($('centerWeight').checked?'重み付き':'')+'平均二乗誤差 '+r.mse.toFixed(1)+'、読み取り成功 '+r.hits+' 回');
     b.innerHTML='<span class="pair"><b>#'+r.id+' <span class="tiny">'+binary(r.id)+'</span></b><span class="star">'+tag+'</span></span>'+
       '<canvas width="396" height="396" aria-hidden="true"></canvas>'+
-      '<span class="pair"><span>MSE '+r.mse.toFixed(1)+'</span><span class="'+(r.hits===r.tests.length?'hit':'miss')+'">'+r.hits+'/'+r.tests.length+'</span></span>';
+      '<span class="pair"><span>'+($('centerWeight').checked?'WMSE':'MSE')+' '+r.mse.toFixed(1)+'</span><span class="'+(r.hits===r.tests.length?'hit':'miss')+'">'+r.hits+'/'+r.tests.length+'</span></span>';
     previewCopy(r.thumb,b.querySelector('canvas'));
     b.onclick=()=>pickMask(r.id);
     $('maskList').append(b);
@@ -13433,18 +13711,19 @@ function startMaskScoring(){
   timer=setTimeout(run,125);
 }
 function markPending(){
+  scanSync();
   $('inspect').disabled=true;$('compare').disabled=true;$('save').disabled=true;
   $('maskHint').textContent='8種のマスクを比較しています…';
   $('summary').hidden=true;
   status('idle',mode==='easy'?'絵に合う模様を探しています…':'画像入りQRを比較しています…',
-    mode==='easy'?'保存サイズと縮小版を確認しています':'原画との誤差と読み取り成功数を測定中です');
+    mode==='easy'?'標準サイズと縮小版を確認しています':'原画との誤差と読み取り成功数を測定中です');
 }
 function showMeasurements(rows){
   readings=rows;
   const count=rows.filter(t=>t.ok).length;
   if(mode==='easy'){
     const advice=view==='plain'||(+balance.value===0&&$('carry').hidden)?'短いURLを試してください。':'仕上がりのバーを少し左に戻してください。';
-    const note=view==='plain'?'白黒の画像を保存できます。':currentMode()==='best'?'8通りの模様から自動で選びました。':'専門家モードの設定を使っています。';
+    const note=view==='plain'?'白黒の画像を保存できます。':currentMode()==='best'?'8通りの模様から自動で選びました。':'発展モードの設定を使っています。';
     if(count===rows.length)status('ok','3つの大きさで読み取れました',note);
     else status('warn',count?'3つの大きさのうち'+count+'つで読み取れました':'読み取れませんでした',advice);
   }else{
@@ -13459,8 +13738,8 @@ const balance=$('balance');
 const easyPane=$('looks');
 const compactLayout=matchMedia('(max-width:760px)');
 function placeBar(){
-  const next=compactLayout.matches?$('readPanel'):document.querySelector('.panel .tune');
-  if(easyPane.nextElementSibling!==next)next.before(easyPane);
+  const el=$('urlBlock'),slot=compactLayout.matches?document.querySelector('.preview'):$('imageBlock');
+  if(el.nextElementSibling!==slot)slot.before(el);
 }
 placeBar();
 if(compactLayout.addEventListener)compactLayout.addEventListener('change',placeBar);
@@ -13469,13 +13748,13 @@ function displayAmount(pos,custom){
   balance.style.setProperty('--p',pos+'%');
   $('balanceVal').textContent=(custom?'≈ ':'')+pos;
   $('carry').hidden=!custom;
-  balance.setAttribute('aria-valuetext',(custom?'専門家の設定に近い位置、':'')+pos+' / 100。右に進むほど絵を優先');
+  balance.setAttribute('aria-valuetext',(custom?'発展モードの設定に近い位置、':'')+pos+' / 100。右に進むほど絵を優先');
   let help;
-  if(custom)help='専門家の設定を引き継いでいます。バーを動かすと自動調整に戻ります。';
+  if(custom)help='発展モードの設定を引き継いでいます。バーを動かすと自動調整に戻ります。';
   else if(pos===0)help='白黒のQRコードです。絵を入れるには右に動かしてください。';
   else if(pos<35)help='読み取りやすいように絵を薄くしています。小さく印刷するときにおすすめです。';
   else if(pos<62)help='右に動かすと絵がくっきりします。読みづらいときは左へ。';
-  else if(pos<86)help='絵をはっきり見せるため、白黒の点を小さくしています。大きめに表示してください。';
+  else if(pos<86)help='絵をはっきり見せるため、点を小さくしています。大きめに表示してください。';
   else if(pos<97)help='絵を強く出しています。印刷や縮小で読み取りにくくなることがあります。';
   else help='読み取りが不安定になりやすい設定です。実際の大きさでお試しください。';
   const high=custom?(+$('rate').value>=75||+$('bits').value>=2):pos>=86;
@@ -13547,9 +13826,9 @@ function openStats(){
   const plainView=view==='plain', rs=plainView?caps.map(()=>0):plan.rs;
   const bch=plainView?copies.map(()=>0):plan.bch;
   const errorDrop=plan.initial?100*plan.gain/plan.initial:0;
-  $('statsIntro').textContent='V'+((n-17)/4)+'・マスク #'+grid.mask+'・誤り訂正レベルH。'+(plainView?'通常のQRコードの測定結果です。':
+  $('statsIntro').textContent='V'+((n-17)/4)+'・マスク #'+grid.mask+'・誤り訂正レベル'+$('ecc').value+'。'+(plainView?'通常のQRコードの測定結果です。':
      '元画像に戻したのは、RS '+total(rs)+' 語（'+8*total(rs)+' セル）とBCH '+total(bch)+' ビットです。'+
-     (plan.initial?'同じマスクで原画に戻す前に比べて、元画像とのRGB二乗誤差が '+errorDrop.toFixed(1)+'% 減りました。':''));
+     (plan.initial?'同じマスクで原画に戻す前に比べて、元画像との'+errorName()+'が '+errorDrop.toFixed(1)+'% 減りました。':''));
   const cell=(v,max)=>'<td'+(v>=max?' class="limitHit"':'')+'>'+v+'</td>';
   const measured=(type,i,max)=>readings.map(r=>r.ok?cell(r[type][i],max):'<td>—</td>').join('');
   const build=(type,labels,counts,limits)=>'<table><thead><tr><th>対象</th><th>原画に戻す</th><th>訂正限界</th>'+
@@ -13585,6 +13864,7 @@ function show(){
     sourcePixels=original.getContext('2d').getImageData(0,0,side,side).data;
     photoKey=JSON.stringify([pickNo,side,zoom.value,offsetX,offsetY]);
   }
+  syncArtPadding();
   $('maskTools').hidden=!grid||view==='image';
   masksReady=false;
   if(grid){
@@ -13614,11 +13894,14 @@ function show(){
   $('how').disabled=!grid && mode==='expert';
   if(mode==='easy'&&!imageOnly&&!map)$('saveLabel').textContent=view==='plain'?'白黒の画像を保存':'画像を保存';
   if(!ok){
-    const msg=!payload.value.trim()?'URLかテキストを入力してください':bytes>1273?(mode==='easy'?'文字数が多すぎます。短いURLや文章を入力してください。':'1273バイト以内で入力してください'):'内容を短くしてください';
+    const msg=!payload.value.trim()?'URLかテキストを入力してください':bytes>byteLimit?(mode==='easy'?'文字数が多すぎます。短いURLや文章を入力してください。':byteLimit+'バイト以内で入力してください'):'内容を短くしてください';
     $('blank').textContent=msg;
     status('idle','QRコードを作成できません',msg);
   }else if(imageOnly){
     status('idle','背景のプレビュー','「画像入り」に切り替えると合成結果を保存できます');
+  }else if(drag && $('padArt').checked){
+    markPending();
+    status('idle','画像の位置を調整中','手を離すと埋め草と読み取り結果を更新します。');
   }else if(!masksReady){
     markPending();
     if(heldPointer===null)startMaskScoring();
@@ -13627,8 +13910,12 @@ function show(){
     describeMask();
     showMeasurements(view==='plain'?measure(plain,grid):searchCache.rows[grid.mask].tests);
   }
+  scanSync();
+  syncExport();
 }
 function refresh(){
+  invalidateExport();
+  scanInvalidate();
   clearTimeout(timer);checkNo++;$('compare').disabled=true;$('inspect').disabled=true;
   if(!raf) raf=requestAnimationFrame(show);
 }
@@ -13647,22 +13934,34 @@ const samples=illustrations.map(({label,url},index)=>{
   button.type='button';button.title=label;button.className='thumb';
   const img=new Image();img.alt=label;img.src=url;
   button.append(img);button.onclick=()=>selectImage(index,img,label);
-  $('samples').insertBefore(button,$('load'));
+  $('samples').insertBefore(button,$('myThumb'));
   return {button,img};
 });
 async function selectImage(index,img,label,blobUrl){
   const id=++pickNo;
+  if(item===-1&&myPhoto)myPhoto.crop=[zoom.value,offsetX,offsetY];
+  scanInvalidate(); invalidateExport();
   loadPending=true;$('save').disabled=true;$('uploadError').hidden=true;
   try{
-    await img.decode();
+    if(img!==myPhoto?.img)await img.decode();
     if(id!==pickNo)return;
     if(!img.naturalWidth || !img.naturalHeight)throw new Error('Empty image');
     background=img;item=index;photoKey=null;searchCache=null;
     samples.forEach(({button},i)=>button.setAttribute('aria-pressed',String(i===item)));
     $('crop').hidden=item!==-1;
     $('picLabel').textContent=label;
-    $('load').setAttribute('aria-pressed',String(index===-1));
-    resetPosition();chooseView('art');
+    if(index===-1&&blobUrl){
+      if(myPhoto)URL.revokeObjectURL(myPhoto.url);
+      myPhoto={img,url:blobUrl,crop:[100,0,0]};blobUrl=null;
+      img.alt='選択した画像';$('myThumb').replaceChildren(img);$('myThumb').hidden=false;
+      $('samples').classList.add('uploaded');
+    }
+    $('myThumb').setAttribute('aria-pressed',String(index===-1));
+    resetPosition();
+    if(item===-1&&myPhoto){
+      [zoom.value,offsetX,offsetY]=myPhoto.crop;regulate(zoom);
+    }
+    chooseView('art');
   }catch(e){
     if(id===pickNo)showFileError('この画像を開けませんでした。PNGまたはJPEGをお試しください。');
   }finally{
@@ -13700,7 +13999,7 @@ display.onpointermove=e=>{
   offsetY=drag.oy+(e.clientY-drag.y)/drag.scale;
   refresh();
 };
-display.onlostpointercapture=()=>{drag=null;display.classList.remove('moving');};
+display.onlostpointercapture=()=>{drag=null;display.classList.remove('moving');refresh();};
 for(const button of $('views').children)button.onclick=()=>chooseView(button.dataset.view);
 for(const button of $('shapes').children)button.onclick=()=>chooseShape(button.dataset.shape);
 for(const input of [size,strength,zoom]){
@@ -13711,19 +14010,176 @@ for(const input of [size,strength,zoom]){
     else refresh();
   };
 }
-$('reset').onclick=()=>{$('maskMode').value='best';setBits(0);for(const id of ['rate','finder','bch']){$(id).value=$(id).defaultValue;regulate($(id));}size.value=size.defaultValue;strength.value=strength.defaultValue;regulate(size);regulate(strength);resetPosition();chooseShape('square');};
+$('reset').onclick=()=>{resetEncoding();$('resolution').value='1';$('maskMode').value='best';setBits(0);for(const id of ['rate','finder','bch']){$(id).value=$(id).defaultValue;regulate($(id));}size.value=size.defaultValue;strength.value=strength.defaultValue;regulate(size);regulate(strength);resetPosition();chooseShape('square');};
 payload.oninput=()=>{if(view==='image')chooseView('art');else refresh();};
 payload.onfocus=()=>{if(payload.value===defaultValue)payload.select();};
 $('erase').onclick=()=>{payload.value='';payload.oninput();payload.focus();};
-$('save').onclick=()=>{
-  if(raf){cancelAnimationFrame(raf);show();}
-  if(!grid || !masksReady || view==='image' || view==='map' || loadPending)return;
-  const filename=view==='plain'?'qr-plain.png':'qr-art.png';
-  (view==='plain'?plain:art).toBlob(blob=>{
-    if(!blob){showFileError('画像の保存に失敗しました。');return;}
-    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;
-    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
-  },'image/png');
+// Uploaded images stay in memory for the lifetime of this page.
+let myPhoto=null;
+$('myThumb').onclick=()=>{if(myPhoto)selectImage(-1,myPhoto.img,'選択した画像');};
+for(let v=6;v<=40;v++){
+  const cells=17+4*v;
+  $('version').add(new Option(cells+' × '+cells+'　V'+v,v));
+}
+function resetEncoding(){
+  $('version').value='6';$('ecc').value='H';$('colorDots').checked=true;
+  $('padArt').checked=$('centerWeight').checked=false;
+}
+for(const id of ['version','ecc','colorDots','centerWeight','padArt']){
+  $(id).onchange=()=>chooseView('art');
+}
+const checkExample=()=>/^https?:\/\/(?:www\.)?example\.com\/?$/i.test(payload.value.trim());
+const mini=$('miniQr');
+function dock(){
+  const rect=$('paper').getBoundingClientRect();
+  mini.hidden=!compactLayout.matches||rect.top>-rect.height*.18||!grid||window.innerHeight<360||
+    document.querySelector('.workspace').getBoundingClientRect().bottom<86;
+}
+window.addEventListener('scroll',dock,{passive:true});
+window.addEventListener('resize',dock);
+mini.onclick=()=>$('paper').scrollIntoView({block:'center'});
+function paintMini(){
+  const c=$('miniCanvas').getContext('2d');
+  c.clearRect(0,0,192,192);c.drawImage(display,0,0,192,192);
+  $('miniText').textContent=$('result').textContent;
+  dock();
+}
+function printSize(){
+  const count=n+8;
+  const w=Math.ceil(count*.5),large=Math.ceil(count*.8);
+  const passes=readings.every(r=>r.ok)&&exportOK;
+  $('printIntro').textContent=passes?'近くで読む場合は、白い余白を含めて一辺 '+w+' mm（'+(w/10).toFixed(1)+' cm）から試してみてください。'+(w<=32?'名刺に載せる場合の目安です。':'細かい模様なので、印刷面に余裕を持たせてください。'):'現状では読み取りに失敗する条件があります。まず読みやすさを優先して調整してください。';
+  $('printDetails').textContent='本体 '+n+' マスと左右の余白を合わせて '+count+' マスです。1マスを0.5 mmと仮定すると一辺は約 '+w+' mm、0.8 mmなら約 '+large+' mmです。';
+  $('printDialog').showModal();
+}
+$('paperTest').onclick=printSize;
+$('closePrint').onclick=()=>$('printDialog').close();
+// At other output sizes, draw the actual source again with the same mask and cells.
+// No second choice of which codewords to restore is made at export time.
+function renderExport(scale){
+  if(scale===1)return view==='plain'?plain:art;
+  const saved=[unit,side,start,dim,original,offsetX,offsetY];
+  try{
+    unit*=scale;side=n*unit;start=4*unit;dim=(n+8)*unit;
+    const mono=makeCanvas();
+    drawPlain(grid,mono);
+    if(view==='plain')return mono;
+    original=makeCanvas();drawBackground();
+    const pixels=original.getContext('2d').getImageData(0,0,side,side).data;
+    const target=makeCanvas();
+    compose(grid,mono,target,pixels,parameters(),false,plan.cells);
+    return target;
+  }finally{
+    [unit,side,start,dim,original,offsetX,offsetY]=saved;
+  }
+}
+const canShareFile=(()=>{
+  try{return !!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File([new Uint8Array([1])],'qr.png',{type:'image/png'})]}));}catch{return false;}
+})();
+let exportKey='',outputCanvas=null,exportOK=false,saveTicket=0,runConfirmed=null;
+let cameraCheck=null;
+function currentCameraNote(){
+  return cameraCheck?.key===exportKey?cameraCheck.note:'';
+}
+function recordCameraCheck(hits,checks){
+  const failures=checks.map((count,i)=>count>hits[i]?
+    (i===0?'jsQR':'端末標準')+' '+hits[i]+'/'+count:'').filter(Boolean);
+  cameraCheck={key:exportKey,note:failures.length?'撮影テストで読み取れない条件がありました（'+failures.join('、')+'）。':''};
+  syncExport();
+}
+$('share').hidden=!canShareFile;
+function invalidateExport(){
+  saveTicket++;runConfirmed=null;
+  if($('confirmDialog').open)$('confirmDialog').close();
+  $('save').disabled=$('share').disabled=true;
+  $('checkTools').hidden=true;
+  $('exportNote').hidden=true;
+}
+function syncExport(){
+  const pad=$('padArt').checked&&encoder?.padCount>0;
+  $('exampleHint').hidden=!checkExample();
+  $('padHint').textContent=pad?'規格外の埋め草です。RS符号は再計算します。読み取れない機器があるため、必ず実機で確認してください。':$('padArt').checked?'埋め草に使える空きがありません。':'オフのときは規格どおりの埋め草を使います。';
+  $('padHint').classList.toggle('caution',pad);
+  $('resolution').disabled=!grid||view==='map'||view==='image';
+  const opts=$('resolution').options;
+  for(const [i,label] of ['標準','小','高精細'].entries()){
+    opts[i].textContent=label+'　'+dim*Number(opts[i].value)+' px';
+  }
+  paintMini();
+  const ready=grid&&masksReady&&!loadPending&&!raf&&!drag&&!autoRunning&&(view==='art'||view==='plain')&&payload.value===activeText;
+  $('checkTools').hidden=!ready;
+  $('save').disabled=$('share').disabled=true;
+  $('exportNote').hidden=true;
+  if(!ready)return;
+  const scale=+$('resolution').value;
+  const key=JSON.stringify([searchCache.key,grid.mask,view,dim,scale]);
+  if(key!==exportKey){
+    outputCanvas=null;
+    try{
+      const rendered=renderExport(scale);
+      if(scale===1)exportOK=readings[0].ok;
+      else {
+        try{exportOK=readAt(rendered,rendered.width,grid).ok;}catch{exportOK=false;}
+      }
+      if(scale!==1)probe.width=probe.height=1;
+      outputCanvas=rendered;exportKey=key;
+    }catch{
+      exportKey='';showFileError('このサイズの画像を作れませんでした。標準サイズをお試しください。');return;
+    }
+  }else if(scale===1)outputCanvas=view==='plain'?plain:art;
+  const failed=!exportOK||readings.some(r=>!r.ok);
+  const caution=failed||!!currentCameraNote();
+  $('paperTest').textContent=caution?'印刷の目安':'印刷の目安　約'+Math.ceil((n+8)*.5)+' mm角';
+  $('spec').textContent=outputCanvas.width+' × '+outputCanvas.width+' px ・ '+n+' × '+n+' セル';
+  $('save').classList.toggle('saveCaution',caution);
+  $('save').disabled=$('share').disabled=false;
+  const lines=[];
+  if(scale!==1)lines.push(exportOK?'保存サイズでも読み取り成功':'保存サイズでは読み取れませんでした。');
+  if(failed&&(scale===1||exportOK))lines.push('一部のサイズで読み取れません。');
+  if(currentCameraNote())lines.push(currentCameraNote());
+  if(mode==='easy'&&pad)lines.push('発展モードの実験設定が有効です。');
+  $('exportNote').textContent=lines.join(' ');
+  $('exportNote').classList.toggle('caution',caution||pad);
+  $('exportNote').hidden=!lines.length;
+}
+$('resolution').onchange=()=>{invalidateExport();syncExport();};
+function exportPNG(share){
+  if(!outputCanvas||$('save').disabled||raf||activeText!==payload.value)return;
+  const ticket=saveTicket,filename=view==='plain'?'qr-plain.png':'qr-art.png';
+  const send=()=>{
+    if(ticket!==saveTicket||!outputCanvas||raf||activeText!==payload.value||$('save').disabled)return;
+    outputCanvas.toBlob(async blob=>{
+      if(ticket!==saveTicket)return;
+      if(!blob){showFileError('画像の保存に失敗しました。');return;}
+      if(share){
+        try{await navigator.share({files:[new File([blob],filename,{type:'image/png'})]});}
+        catch(e){if(e.name!=='AbortError')showFileError('この端末では共有できませんでした。画像を保存してお使いください。');}
+        return;
+      }
+      const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;
+      document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+    },'image/png');
+  };
+  const warnings=[];
+  if(checkExample())warnings.push('見本のURL（example.com）のままです。ご自身のURLに変更する場合は、編集に戻ってください。');
+  const ok=readings.filter(r=>r.ok).length;
+  if(ok!==3)warnings.push('3サイズ中、入力と一致したのは '+ok+' サイズです。印刷や配布の前に読みやすさを調整してください。');
+  if(!exportOK&&$('resolution').value!=='1')warnings.push('選んだ保存サイズでの読み取りに失敗しました。');
+  if(currentCameraNote())warnings.push(currentCameraNote()+'配布前にお使いのスマホで確認してください。');
+  if($('padArt').checked&&encoder?.padCount>0)warnings.push('規格外の埋め草を使う実験設定です。利用する機器で読み取りを確認してください。');
+  if(!warnings.length){send();return;}
+  runConfirmed=send;
+  $('saveTitle').textContent=share?'共有前の確認':'保存前の確認';
+  $('allowSave').textContent=share?'このまま共有':'このまま保存';
+  $('saveWarnings').replaceChildren(...warnings.map(t=>{const p=document.createElement('p');p.textContent=t;return p;}));
+  $('confirmDialog').showModal();
+}
+$('save').onclick=()=>exportPNG(false);
+$('share').onclick=()=>exportPNG(true);
+$('allowSave').onclick=()=>{const fn=runConfirmed;runConfirmed=null;$('confirmDialog').close();if(fn)fn();};
+$('backToEdit').onclick=$('cancelSave').onclick=()=>{
+  runConfirmed=null;$('confirmDialog').close();
+  if(checkExample()){payload.focus();payload.select();}
 };
 $('how').onclick=()=>{
   if(mode==='easy'){$('guide').showModal();return;}
@@ -13752,5 +14208,259 @@ $('how').onclick=()=>{
 };
 $('close').onclick=()=>$('explain').close();
 $('explain').onclick=e=>{if(e.target===$('explain') && (e.clientX<e.target.getBoundingClientRect().left||e.clientX>e.target.getBoundingClientRect().right||e.clientY<e.target.getBoundingClientRect().top||e.clientY>e.target.getBoundingClientRect().bottom))e.target.close();};
+// Use the same renderer and exact input comparison as the normal preview.
+// Trials stay offscreen. Editing the design abandons any pending trial.
+let scanRun=0, autoRunning=false, tuneResult=null;
+const tuneButton=$('autoTune'), tuneCaption=[...tuneButton.childNodes];
+const captureDialog=$('cameraDialog');
+const scanPause=()=>new Promise(resolve=>setTimeout(resolve,8));
+function tuneMessage(text){
+  $('tuneNote').textContent=text;
+  $('tuneNote').hidden=!text;
+}
+function tuneRunning(on){
+  if(autoRunning===on)return;
+  autoRunning=on;
+  if(on)tuneButton.textContent='中止';
+  else tuneButton.replaceChildren(...tuneCaption);
+}
+function scanInvalidate(){
+  ++scanRun;
+  tuneRunning(false);
+  tuneResult=null;
+  tuneMessage('');
+  tuneButton.disabled=true;
+  $('cameraTest').disabled=true;
+  if(captureDialog.open)captureDialog.close();
+}
+function canScan(){
+  return !!grid && !raf && masksReady && !loadPending && heldPointer===null && payload.value===activeText;
+}
+function scanSync(){
+  const ready=canScan();
+  tuneButton.disabled=!autoRunning&&(!ready||mode!=='easy');
+  $('cameraTest').disabled=!ready||autoRunning||(view!=='art'&&view!=='plain');
+  if(ready&&tuneResult!==null){
+    const ok=view==='art'&&readings.length===3&&readings.every(r=>r.ok);
+    tuneMessage(ok?'試した中で、3つの大きさで読めた最大値は '+tuneResult+' です。':
+      '最終確認で読み取れませんでした。バーを少し左に戻してください。');
+    tuneResult=null;
+  }
+}
+async function autoBalance(){
+  if(autoRunning){
+    ++scanRun;tuneRunning(false);tuneMessage('調整を中止しました。');scanSync();syncExport();return;
+  }
+  if(!canScan()||mode!=='easy')return;
+  const run=++scanRun;
+  const alive=()=>run===scanRun && mode==='easy' && autoRunning;
+  tuneRunning(true);
+  scanSync();syncExport();
+  const settings=parameters(),current=+balance.value;
+  const trialMasks=[...searchCache.rows].sort((a,b)=>b.hits-a.hits||a.sse-b.sse).slice(0,2);
+  const sizes=[...checkSizes()].sort((a,b)=>a-b);
+  const deadline=performance.now()+7200;
+  const tested=new Set();
+  let best=-1;
+  // Reuse a known success only when the current renderer settings equal the slider's.
+  if(fields.every(k=>settings[k]===easyDesigns[current][k])&&trialMasks[0].hits===sizes.length){
+    best=current;tested.add(best);
+  }
+  async function passes(value){
+    tested.add(value);
+    tuneMessage('3つの大きさで読み取りを確認中　仕上がり '+value);
+    const cfg={...settings,...easyDesigns[value]};
+    for(const row of trialMasks){
+      await scanPause();
+      if(!alive())return false;
+      const q=variants[row.id];
+      drawPlain(q,previewPlain);
+      compose(q,previewPlain,trialArt,sourcePixels,cfg,false);
+      // Smallest first so a failed candidate is usually eliminated in one scan.
+      if(sizes.every(w=>{
+        try{return readAt(trialArt,w,q).ok;}catch{return false;}
+      })){
+        best=Math.max(best,value);
+        return true;
+      }
+      if(performance.now()>deadline)break;
+    }
+    return false;
+  }
+  try{
+    let high=100;
+    if(best<100&&!await passes(100))high=99;
+    while(alive()&&best<high&&performance.now()<deadline){
+      const value=Math.ceil((best+high)/2);
+      if(!await passes(value))high=value-1;
+    }
+    // Passing is not strictly monotone. Probe the area above the boundary too.
+    const edge=best;
+    for(const delta of [6,3,2]){
+      if(!alive()||performance.now()>deadline)break;
+      const value=edge+delta;
+      if(value>best&&value<=100&&!tested.has(value))await passes(value);
+    }
+    if(!alive())return;
+    tuneRunning(false);
+    if(best<0){
+      tuneMessage('3つの大きさで読める候補を見つけられませんでした。読みやすさを優先してください。');
+      scanSync();syncExport();return;
+    }
+    // Re-run the normal eight-mask selection (or reuse an exact cache match).
+    balance.value=String(best);
+    balance.dispatchEvent(new Event('input',{bubbles:true}));
+    tuneResult=best;
+    tuneMessage('仕上がり '+best+' で8通りの模様を確認中です。');
+  }catch{
+    if(run===scanRun){
+      tuneRunning(false);tuneMessage('自動調整を完了できませんでした。手動で調整してください。');scanSync();syncExport();
+    }
+  }
+}
+tuneButton.onclick=autoBalance;
+tuneButton.disabled=true;
+tuneMessage('');
+
+// Box blur on a luminance image, separable with a moving sum. Keeps the
+// simulation independent of browser support for CanvasRenderingContext2D.filter.
+function cameraBlur(input,width,r){
+  const out=new Uint8ClampedArray(input.length);
+  for(let y=0;y<width;y++){
+    const row=y*width;
+    let sum=0;
+    for(let x=-r;x<=r;x++)sum+=input[row+Math.max(0,x)];
+    for(let x=0;x<width;x++){
+      out[x*width+y]=sum/(2*r+1);
+      sum+=input[row+Math.min(width-1,x+r+1)]-input[row+Math.max(0,x-r)];
+    }
+  }
+  return out;
+}
+function cameraFrame(base,w,{tilt=false,skew=false,blur=false,faint=false}){
+  const out=makeCanvas(),side=tilt?Math.ceil(w*1.28):w;
+  out.width=out.height=side;
+  const ctx=out.getContext('2d',{willReadFrequently:true});
+  const frame=ctx.createImageData(side,side),pixels=frame.data;
+  const a=tilt?16*Math.PI/180:0,cs=Math.cos(a),sn=Math.sin(a);
+  const topWidth=skew?0.74:1,scaleY=skew?0.86:1;
+  let lum=new Uint8ClampedArray(side*side);
+  // Inverse projective map. The upper side narrows while the bottom stays full width.
+  for(let j=0,p=0;j<side;j++)for(let i=0;i<side;i++,p++){
+    const x=(i+.5-side/2)/w,y=(j+.5-side/2)/w;
+    const h=(cs*y-sn*x)/scaleY+.5;
+    const width=topWidth+(1-topWidth)*h;
+    const u=((cs*x+sn*y)/width+.5)*w-.5,v=h/width*w-.5;
+    if(u<0||v<0||u>=w-1||v>=w-1){lum[p]=255;continue;}
+    const px=Math.floor(u),py=Math.floor(v),dx=u-px,dy=v-py,k=py*w+px;
+    lum[p]=(1-dy)*((1-dx)*base[k]+dx*base[k+1])+dy*((1-dx)*base[k+w]+dx*base[k+w+1]);
+  }
+  if(blur){
+    const radius=Math.max(1,Math.round(.25*w/(n+8)));
+    for(let i=0;i<4;i++)lum=cameraBlur(lum,side,radius);
+  }
+  for(let i=0,k=0;i<lum.length;i++,k+=4){
+    pixels[k]=pixels[k+1]=pixels[k+2]=faint?128+(lum[i]-128)*.42:lum[i];
+    pixels[k+3]=255;
+  }
+  ctx.putImageData(frame,0,0);
+  return {canvas:out,pixels,side};
+}
+function cameraLimit(promise,ms){
+  let timeout;
+  return Promise.race([promise,new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error('timeout')),ms);})])
+    .finally(()=>clearTimeout(timeout));
+}
+async function systemReader(){
+  if(typeof BarcodeDetector!=='function')return null;
+  if(typeof BarcodeDetector.getSupportedFormats==='function'){
+    const list=await cameraLimit(BarcodeDetector.getSupportedFormats(),1000);
+    if(!list.includes('qr_code'))return null;
+  }
+  return new BarcodeDetector({formats:['qr_code']});
+}
+async function runCameraTest(){
+  if(!canScan()||autoRunning||!['art','plain'].includes(view))return;
+  const run=++scanRun,text=activeText;
+  const alive=()=>run===scanRun&&captureDialog.open;
+  const sample=$('cameraResults');
+  sample.innerHTML='<p role="status">撮影時の変化を再現しています…</p>';
+  captureDialog.showModal();
+  try{
+    const src=outputCanvas||(view==='plain'?plain:art);
+    const w=Math.min(900,Math.round((n+8)*6.25));
+    const input=makeCanvas();
+    input.width=input.height=w;
+    previewCopy(src,input);
+    const data=input.getContext('2d').getImageData(0,0,w,w).data;
+    const base=new Uint8ClampedArray(w*w);
+    for(let i=0,k=0;i<base.length;i++,k+=4)base[i]=.299*data[k]+.587*data[k+1]+.114*data[k+2];
+    let reader=null,readerError=false;
+    try{reader=await systemReader();}catch{readerError=true;}
+    if(!alive())return;
+    const cases=[
+      ['基準画像',{}],
+      ['ピンぼけ',{blur:true}],
+      ['傾き 16°',{tilt:true}],
+      ['台形のゆがみ',{skew:true}],
+      ['低コントラスト',{faint:true}],
+      ['4条件の組合せ',{blur:true,tilt:true,skew:true,faint:true}]
+    ];
+    const native=!!reader;
+    sample.innerHTML='<p role="status"></p><table><thead><tr><th scope="col">撮影条件</th><th scope="col">jsQR</th>'+
+      (native?'<th scope="col">端末標準</th>':'')+'</tr></thead><tbody></tbody><tfoot><tr><th scope="row">変化あり</th><td>…</td>'+
+      (native?'<td>…</td>':'')+'</tr></tfoot></table><small></small><p class="fine"></p>';
+    const status=sample.querySelector('p'),foot=sample.querySelector('small'),totals=sample.querySelectorAll('tfoot td');
+    function describeReader(){
+      foot.textContent=readerError?'端末標準の読み取りを完了できませんでした。未測定の項目は集計しません。':
+        native?'「端末標準」はブラウザの BarcodeDetector を使った結果です。':'このブラウザでは端末標準のQR読み取りを利用できないため、jsQRで確認しました。';
+    }
+    describeReader();
+    sample.querySelector('.fine').textContent='幅 '+w+' px のグレースケール画像に変化を加え、入力内容と一致するかを検証します。5条件の成功率は、実際の撮影時の読み取り確率を保証しません。配布前にスマホでもお試しください。';
+    const hits=[0,0],checks=[0,0];
+    for(let i=0;i<cases.length;i++){
+      if(!alive())return;
+      status.textContent='確認中　'+(i+1)+' / '+cases.length;
+      await scanPause();
+      if(!alive())return;
+      const [label,opts]=cases[i],{canvas,pixels,side}=cameraFrame(base,w,opts);
+      const row=sample.querySelector('tbody').insertRow();
+      row.innerHTML='<th scope="row"><span></span></th><td>…</td>'+(native?'<td>…</td>':'');
+      canvas.setAttribute('aria-hidden','true');
+      row.querySelector('span').append(canvas,label);
+      function mark(k,result){
+        const cell=row.cells[k+1];
+        cell.className=result===null?'':result?'hit':'miss';
+        cell.textContent=result===null?'未測定':result?'成功':'失敗';
+        if(i>0&&result!==null){hits[k]+=Number(result);checks[k]++;}
+      }
+      try{mark(0,jsQR(pixels,side,side,{inversionAttempts:'dontInvert'})?.data===text);}
+      catch{mark(0,null);}
+      if(native){
+        let found=null;
+        if(reader){
+          try{
+            const codes=await cameraLimit(reader.detect(canvas),1300);
+            found=codes.some(code=>code.rawValue===text);
+          }catch{reader=null;readerError=true;}
+        }
+        if(!alive())return;
+        mark(1,found);
+      }
+    }
+    describeReader();
+    const br=native&&sample.clientWidth<352?'\n':'';
+    totals.forEach((cell,i)=>{cell.textContent=checks[i]?Math.round(100*hits[i]/checks[i])+'%'+br+'（'+hits[i]+'/'+checks[i]+'）':'未測定';});
+    recordCameraCheck(hits,checks);
+    status.textContent=checks[0]?'基準画像を除く '+checks[0]+' 条件中 '+hits[0]+' 条件で読み取れました（jsQR）。':'テストを実行できませんでした。';
+  }catch{
+    if(alive())sample.textContent='検証を完了できませんでした。別のサイズや画像でお試しください。';
+  }
+}
+$('cameraTest').disabled=true;
+$('cameraTest').onclick=runCameraTest;
+$('closeCamera').onclick=()=>captureDialog.close();
+captureDialog.addEventListener('close',()=>{if(!captureDialog.open){++scanRun;$('cameraResults').replaceChildren();}});
+
 selectImage(0,samples[0].img,illustrations[0].label);</script>
 </body></html>
