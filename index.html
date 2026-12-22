@@ -337,6 +337,12 @@ footer .credit{margin-left:auto;gap:8px;white-space:nowrap}footer .credit strong
  #urlBlock .pair{gap:2px 5px}#bytes{font-size:.72rem}
 }
 @media(max-width:345px){#samples.uploaded #load span{display:none}#samples.uploaded #load svg{display:block}#carry{display:none}#version{font-size:.72rem}.encChoice{grid-template-columns:1.1fr 1fr}}
+#tuneReport{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 6px}
+#tuneNote{font-size:.84rem;line-height:1.6;font-variant-numeric:tabular-nums}
+#tightTune{color:var(--green);font-size:.85rem;font-weight:650;text-decoration:underline;text-underline-offset:3px;min-height:32px;padding:6px 4px 2px}
+#tightTune:hover{color:#013b2e}
+#looks:has(#tuneNote:not([hidden])){padding-bottom:11px}
+@media(max-width:390px){#tuneNote,#tightTune{font-size:.78rem}}
 </style></head>
 <body data-mode="easy">
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -389,7 +395,7 @@ footer .credit{margin-left:auto;gap:8px;white-space:nowrap}footer .credit strong
 <input id="balance" type="range" min="0" max="100" step="1" value="50" aria-describedby="balanceEnds lookHint">
 <div class="pair" id="balanceEnds"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V4a1 1 0 0 1 1-1h4m8 0h4a1 1 0 0 1 1 1v4m0 8v4a1 1 0 0 1-1 1h-4m-8 0H4a1 1 0 0 1-1-1v-4M2 12h20M7 7v2m5-2v2m5-2v2M7 15v2m5-2v2m5-2v2"/></svg>読みやすさ優先</span>
 <span>絵を優先<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3" width="19" height="18" rx="3"/><circle cx="8" cy="8.5" r="1.6"/><path d="m3 18 5-5 3 3 5-6 5 6"/></svg></span></div>
-<p id="lookHint" class="meta"></p><span hidden class="meta" aria-live="polite" id="tuneNote"></span>
+<p id="lookHint" class="meta"></p><div id="tuneReport"><span hidden class="meta" aria-live="polite" id="tuneNote"></span><button type="button" id="tightTune" hidden>5/5を探す</button></div>
 </div>
 <div class="tune">
 <div class="pair"><span class="heading" id="shapeLabel">ドットの形</span><div id="shapes" class="choice" role="group" aria-label="ドットの形"><button data-shape="square" aria-pressed="true"><i class="shape"></i>四角</button><button data-shape="circle" aria-pressed="false"><i class="shape round"></i>丸</button></div></div>
@@ -448,7 +454,7 @@ footer .credit{margin-left:auto;gap:8px;white-space:nowrap}footer .credit strong
 <ol class="steps">
 <li><b>開いてほしいページのURLを貼ります。</b><br>最初のURLは見本です。短い文章も入れられます。</li>
 <li><b>背景にする画像を選びます。</b><br>お手持ちの写真は正方形に切り取ります。画像を拡大したり、指やマウスで動かしたりできます。</li>
-<li><b>バーで仕上がりを調整します。</b><br>左に動かすと読み取りやすく、右に動かすと絵がくっきりします。「おまかせ」は、3サイズで読める範囲で絵がよく見える設定を探します。手を離すと8通りの模様を比べ、読み取りやすく絵に近いものを選びます。</li>
+<li><b>バーで仕上がりを調整します。</b><br>左に動かすと読み取りやすく、右に動かすと絵がくっきりします。手を離すと8通りの模様を比べます。「おまかせ」は保存画像を読み取れる範囲で、絵がよく残るものを探します。高精細では、縦横を半分に縮小して読める候補も含みます。見た目が近いときは、縮小や撮影テストで読み取りやすい候補を選びます。小さく印刷するときは「5/5を探す」も試せます。</li>
 <li><b>読み取れるか確かめて保存します。</b><br>標準サイズと、縮小した2つの大きさで読み取りを確認します。「撮影テスト」でぼかしや傾きの影響も試せます。最後にご自身のスマホで、目的のページが開くか確かめてください。</li>
 </ol>
 <p class="fine">写真と入力内容はこの端末で処理します。保存したQRコードを人に見せると、入力した内容も相手に伝わります。</p></dialog>
@@ -458,7 +464,7 @@ footer .credit{margin-left:auto;gap:8px;white-space:nowrap}footer .credit strong
 <div id="maskList" role="group" aria-label="クリックしてマスクを固定"></div>
 <div class="pair maskActions"><button id="useLegacy">従来の選択に戻す</button><button id="useBest">画像に合わせて自動選択</button></div>
 <p class="fine" id="maskScale"></p>
-<p class="fine">同じRS・BCH上限で原画に戻す位置を各マスクごとに選び直します。自動選択は読み取り成功数を優先し、同数なら原画との平均二乗誤差が小さい方を選びます。MSEは各画素のRGBを均等に、WMSEは中央ほど重く評価します。白い余白は除きます。</p>
+<p class="fine">同じRS・BCH上限で原画に戻す位置を各マスクごとに選び直します。通常は読み取り成功数を優先し、同数なら原画との平均二乗誤差が小さい方を選びます。「おまかせ」は保存画像を原寸（高精細は原寸または縦横半分）で読めた候補から、原画との誤差が最小値の1.08倍以内のものを比べ、通常3サイズと撮影5条件の合計成功数で選びます。同点なら誤差の小さいものを優先します。MSEは各画素のRGBを均等に、WMSEは中央ほど重く評価します。白い余白は除きます。</p>
 <p class="fine">規格ではシンボル全体の失点が最小のマスクを選びます。画像優先や手動指定では、その選択と異なる場合があります。「従来」は以前の生成ライブラリによる自動選択です。</p>
 </dialog>
 <dialog id="stats"><div class="pair"><h2>訂正数の内訳</h2><button id="closeStats" class="iconBtn" aria-label="内訳を閉じる"><svg><use href="#cross"/></svg></button></div>
@@ -13654,13 +13660,13 @@ function compareToLegacy(id){
 }
 function describeMask(){
   const id=selectedID();
-  $('maskHint').textContent='マスク #'+id+'　'+compareToLegacy(id);
+  $('maskHint').textContent='マスク #'+id+'　'+(tuneMatch()?'撮影 '+tuneMatch().hits+'/5　':'')+compareToLegacy(id);
   $('compare').disabled=false;
 }
 function populateMasks(){
   if(!masksReady||!searchCache||!grid)return;
   const {rows,winner}=searchCache;
-  $('ranking').textContent='自動選択は #'+winner+'。'+compareToLegacy(winner)+'。見本を選ぶと、そのマスクに固定できます。';
+  $('ranking').textContent=(searchCache.tuned?'撮影テストを含むおまかせの選択は #':'自動選択は #')+winner+'。'+compareToLegacy(winner)+'。見本を選ぶと、そのマスクに固定できます。';
   $('maskList').replaceChildren();
   for(const r of rows){
     const b=document.createElement('button');
@@ -13723,7 +13729,7 @@ function showMeasurements(rows){
   const count=rows.filter(t=>t.ok).length;
   if(mode==='easy'){
     const advice=view==='plain'||(+balance.value===0&&$('carry').hidden)?'短いURLを試してください。':'仕上がりのバーを少し左に戻してください。';
-    const note=view==='plain'?'白黒の画像を保存できます。':currentMode()==='best'?'8通りの模様から自動で選びました。':'発展モードの設定を使っています。';
+    const note=view==='plain'?'白黒の画像を保存できます。':tuneMatch()?.artFirst?'原画に近い模様を選びました。':currentMode()==='best'?'8通りの模様から自動で選びました。':'発展モードの設定を使っています。';
     if(count===rows.length)status('ok','3つの大きさで読み取れました',note);
     else status('warn',count?'3つの大きさのうち'+count+'つで読み取れました':'読み取れませんでした',advice);
   }else{
@@ -13753,7 +13759,7 @@ function displayAmount(pos,custom){
   if(custom)help='発展モードの設定を引き継いでいます。バーを動かすと自動調整に戻ります。';
   else if(pos===0)help='白黒のQRコードです。絵を入れるには右に動かしてください。';
   else if(pos<35)help='読み取りやすいように絵を薄くしています。小さく印刷するときにおすすめです。';
-  else if(pos<62)help='右に動かすと絵がくっきりします。読みづらいときは左へ。';
+  else if(pos<62)help='絵を残したいときは「おまかせ」。読みづらいときは左へ。';
   else if(pos<86)help='絵をはっきり見せるため、点を小さくしています。大きめに表示してください。';
   else if(pos<97)help='絵を強く出しています。印刷や縮小で読み取りにくくなることがあります。';
   else help='読み取りが不安定になりやすい設定です。実際の大きさでお試しください。';
@@ -13791,6 +13797,7 @@ balance.addEventListener('input',()=>{
   chooseView('art');
 });
 balance.addEventListener('pointerdown',e=>{
+  if(autoRunning)autoBalance();
   if(e.button!==0||!e.isPrimary)return;
   heldPointer=e.pointerId;
   if(masksReady&&grid)lastPreviewMask=grid.mask;
@@ -14010,7 +14017,7 @@ for(const input of [size,strength,zoom]){
     else refresh();
   };
 }
-$('reset').onclick=()=>{resetEncoding();$('resolution').value='1';$('maskMode').value='best';setBits(0);for(const id of ['rate','finder','bch']){$(id).value=$(id).defaultValue;regulate($(id));}size.value=size.defaultValue;strength.value=strength.defaultValue;regulate(size);regulate(strength);resetPosition();chooseShape('square');};
+$('reset').onclick=()=>{searchCache=null;resetEncoding();$('resolution').value='1';$('maskMode').value='best';setBits(0);for(const id of ['rate','finder','bch']){$(id).value=$(id).defaultValue;regulate($(id));}size.value=size.defaultValue;strength.value=strength.defaultValue;regulate(size);regulate(strength);resetPosition();chooseShape('square');};
 payload.oninput=()=>{if(view==='image')chooseView('art');else refresh();};
 payload.onfocus=()=>{if(payload.value===defaultValue)payload.select();};
 $('erase').onclick=()=>{payload.value='';payload.oninput();payload.focus();};
@@ -14047,7 +14054,7 @@ function paintMini(){
 function printSize(){
   const count=n+8;
   const w=Math.ceil(count*.5),large=Math.ceil(count*.8);
-  const passes=readings.every(r=>r.ok)&&exportOK;
+  const passes=readings.every(r=>r.ok)&&exportOK&&!currentCameraNote();
   $('printIntro').textContent=passes?'近くで読む場合は、白い余白を含めて一辺 '+w+' mm（'+(w/10).toFixed(1)+' cm）から試してみてください。'+(w<=32?'名刺に載せる場合の目安です。':'細かい模様なので、印刷面に余裕を持たせてください。'):'現状では読み取りに失敗する条件があります。まず読みやすさを優先して調整してください。';
   $('printDetails').textContent='本体 '+n+' マスと左右の余白を合わせて '+count+' マスです。1マスを0.5 mmと仮定すると一辺は約 '+w+' mm、0.8 mmなら約 '+large+' mmです。';
   $('printDialog').showModal();
@@ -14056,18 +14063,18 @@ $('paperTest').onclick=printSize;
 $('closePrint').onclick=()=>$('printDialog').close();
 // At other output sizes, draw the actual source again with the same mask and cells.
 // No second choice of which codewords to restore is made at export time.
-function renderExport(scale){
-  if(scale===1)return view==='plain'?plain:art;
+function renderExport(scale,q=grid,cfg=parameters(),standard=art,cells=plan.cells,asPlain=view==='plain'){
+  if(scale===1)return asPlain?plain:standard;
   const saved=[unit,side,start,dim,original,offsetX,offsetY];
   try{
     unit*=scale;side=n*unit;start=4*unit;dim=(n+8)*unit;
     const mono=makeCanvas();
-    drawPlain(grid,mono);
-    if(view==='plain')return mono;
+    drawPlain(q,mono);
+    if(asPlain)return mono;
     original=makeCanvas();drawBackground();
     const pixels=original.getContext('2d').getImageData(0,0,side,side).data;
     const target=makeCanvas();
-    compose(grid,mono,target,pixels,parameters(),false,plan.cells);
+    compose(q,mono,target,pixels,cfg,false,cells);
     return target;
   }finally{
     [unit,side,start,dim,original,offsetX,offsetY]=saved;
@@ -14076,10 +14083,16 @@ function renderExport(scale){
 const canShareFile=(()=>{
   try{return !!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File([new Uint8Array([1])],'qr.png',{type:'image/png'})]}));}catch{return false;}
 })();
-let exportKey='',outputCanvas=null,exportOK=false,saveTicket=0,runConfirmed=null;
+let exportKey='',outputCanvas=null,exportOK=false,exportHalfOK=false,saveTicket=0,runConfirmed=null;
 let cameraCheck=null;
 function currentCameraNote(){
-  return cameraCheck?.key===exportKey?cameraCheck.note:'';
+  if(cameraCheck?.key===exportKey&&cameraCheck.note)return cameraCheck.note;
+  const tuned=tuneMatch();
+  if(tuned?.artFirst&&tuned.hits<5){
+    if(tuned.native&&tuned.device<tuned.js)return '撮影テストで端末標準の読み取りは '+tuned.device+'/5 です。';
+    return '撮影テストでは「'+tuned.failed.join('」「')+'」で読み取れませんでした。';
+  }
+  return tuned&&tuned.hits<5?'撮影テストの単独4条件を通過。4条件を重ねると読み取れませんでした。':'';
 }
 function recordCameraCheck(hits,checks){
   const failures=checks.map((count,i)=>count>hits[i]?
@@ -14117,9 +14130,13 @@ function syncExport(){
     outputCanvas=null;
     try{
       const rendered=renderExport(scale);
+      exportHalfOK=false;
       if(scale===1)exportOK=readings[0].ok;
       else {
         try{exportOK=readAt(rendered,rendered.width,grid).ok;}catch{exportOK=false;}
+        if(scale>1&&!exportOK){
+          try{exportHalfOK=readAt(rendered,dim,grid).ok;}catch{exportHalfOK=false;}
+        }
       }
       if(scale!==1)probe.width=probe.height=1;
       outputCanvas=rendered;exportKey=key;
@@ -14134,15 +14151,17 @@ function syncExport(){
   $('save').classList.toggle('saveCaution',caution);
   $('save').disabled=$('share').disabled=false;
   const lines=[];
-  if(scale!==1)lines.push(exportOK?'保存サイズでも読み取り成功':'保存サイズでは読み取れませんでした。');
+  if(scale!==1)lines.push(exportOK?'保存サイズでも読み取り成功':exportHalfOK?'保存画像は原寸で読み取れず、縦横を半分に縮小すると読めました。':'保存サイズでは読み取れませんでした。');
   if(failed&&(scale===1||exportOK))lines.push('一部のサイズで読み取れません。');
   if(currentCameraNote())lines.push(currentCameraNote());
+  else if(searchCache.tuned?.id===grid.mask&&view==='art'&&searchCache.tuned.scale!==scale&&cameraCheck?.key!==exportKey)
+    lines.push('PNGサイズを変更しました。「撮影テスト」で再確認できます。');
   if(mode==='easy'&&pad)lines.push('発展モードの実験設定が有効です。');
   $('exportNote').textContent=lines.join(' ');
   $('exportNote').classList.toggle('caution',caution||pad);
   $('exportNote').hidden=!lines.length;
 }
-$('resolution').onchange=()=>{invalidateExport();syncExport();};
+$('resolution').onchange=()=>refresh();
 function exportPNG(share){
   if(!outputCanvas||$('save').disabled||raf||activeText!==payload.value)return;
   const ticket=saveTicket,filename=view==='plain'?'qr-plain.png':'qr-art.png';
@@ -14164,7 +14183,7 @@ function exportPNG(share){
   if(checkExample())warnings.push('見本のURL（example.com）のままです。ご自身のURLに変更する場合は、編集に戻ってください。');
   const ok=readings.filter(r=>r.ok).length;
   if(ok!==3)warnings.push('3サイズ中、入力と一致したのは '+ok+' サイズです。印刷や配布の前に読みやすさを調整してください。');
-  if(!exportOK&&$('resolution').value!=='1')warnings.push('選んだ保存サイズでの読み取りに失敗しました。');
+  if(!exportOK&&$('resolution').value!=='1')warnings.push(exportHalfOK?'保存画像は原寸で読み取れず、縦横を半分に縮小すると読めました。':'選んだ保存サイズでの読み取りに失敗しました。');
   if(currentCameraNote())warnings.push(currentCameraNote()+'配布前にお使いのスマホで確認してください。');
   if($('padArt').checked&&encoder?.padCount>0)warnings.push('規格外の埋め草を使う実験設定です。利用する機器で読み取りを確認してください。');
   if(!warnings.length){send();return;}
@@ -14208,12 +14227,48 @@ $('how').onclick=()=>{
 };
 $('close').onclick=()=>$('explain').close();
 $('explain').onclick=e=>{if(e.target===$('explain') && (e.clientX<e.target.getBoundingClientRect().left||e.clientX>e.target.getBoundingClientRect().right||e.clientY<e.target.getBoundingClientRect().top||e.clientY>e.target.getBoundingClientRect().bottom))e.target.close();};
-// Use the same renderer and exact input comparison as the normal preview.
-// Trials stay offscreen. Editing the design abandons any pending trial.
-let scanRun=0, autoRunning=false, tuneResult=null;
-const tuneButton=$('autoTune'), tuneCaption=[...tuneButton.childNodes];
+// The preview, export and camera dialog share their renderer, camera conditions
+// and exact payload checks with this search. Keep trial frames off the screen.
+let scanRun=0,autoRunning=false;
+const tuneButton=$('autoTune'),tuneCaption=[...tuneButton.childNodes],strictButton=$('tightTune');
 const captureDialog=$('cameraDialog');
 const scanPause=()=>new Promise(resolve=>setTimeout(resolve,8));
+const cameraCases=[
+  ['基準画像',{}],
+  ['ピンぼけ',{blur:true}],
+  ['傾き 16°',{tilt:true}],
+  ['台形のゆがみ',{skew:true}],
+  ['低コントラスト',{faint:true}],
+  ['4条件の組合せ',{blur:true,tilt:true,skew:true,faint:true}]
+];
+function cameraSource(src){
+  const w=Math.min(900,Math.round((n+8)*6.25));
+  const input=makeCanvas();
+  input.width=input.height=w;
+  previewCopy(src,input);
+  const data=input.getContext('2d').getImageData(0,0,w,w).data;
+  const base=new Uint8ClampedArray(w*w);
+  for(let i=0,k=0;i<base.length;i++,k+=4)base[i]=.299*data[k]+.587*data[k+1]+.114*data[k+2];
+  return {base,w};
+}
+function cameraRead(pixels,side,text){
+  return jsQR(pixels,side,side,{inversionAttempts:'dontInvert'})?.data===text;
+}
+// If a search cannot satisfy the threshold, do not silently mark the
+// unchanged image as safe. Describe that exact output, not a rejected trial.
+async function checkUnchanged(alive,text){
+  if(view!=='art'||!outputCanvas||!alive())return '';
+  const {base,w}=cameraSource(outputCanvas);
+  const failed=[];
+  for(const [label,opts] of cameraCases.slice(1)){
+    await scanPause();if(!alive())return '';
+    const frame=cameraFrame(base,w,opts);
+    if(!cameraRead(frame.pixels,frame.side,text))failed.push(label);
+  }
+  if(!alive())return '';
+  if(failed.length)recordCameraCheck([5-failed.length],[5]);
+  return '現在の撮影テストは '+(5-failed.length)+'/5（jsQR）。';
+}
 function tuneMessage(text){
   $('tuneNote').textContent=text;
   $('tuneNote').hidden=!text;
@@ -14227,101 +14282,347 @@ function tuneRunning(on){
 function scanInvalidate(){
   ++scanRun;
   tuneRunning(false);
-  tuneResult=null;
   tuneMessage('');
+  strictButton.hidden=true;
   tuneButton.disabled=true;
   $('cameraTest').disabled=true;
   if(captureDialog.open)captureDialog.close();
 }
 function canScan(){
-  return !!grid && !raf && masksReady && !loadPending && heldPointer===null && payload.value===activeText;
+  return !!grid&&!raf&&masksReady&&!loadPending&&heldPointer===null&&payload.value===activeText;
+}
+function tuneMatch(){
+  const result=searchCache?.tuned;
+  return result&&view==='art'&&grid?.mask===result.id&&result.scale===+$('resolution').value?result:null;
 }
 function scanSync(){
   const ready=canScan();
   tuneButton.disabled=!autoRunning&&(!ready||mode!=='easy');
   $('cameraTest').disabled=!ready||autoRunning||(view!=='art'&&view!=='plain');
-  if(ready&&tuneResult!==null){
-    const ok=view==='art'&&readings.length===3&&readings.every(r=>r.ok);
-    tuneMessage(ok?'試した中で、3つの大きさで読めた最大値は '+tuneResult+' です。':
-      '最終確認で読み取れませんでした。バーを少し左に戻してください。');
-    tuneResult=null;
+  const selected=ready&&!autoRunning&&mode==='easy'&&tuneMatch();
+  strictButton.hidden=!selected||(selected.hits===5&&(selected.normal??3)===3);
+  if(selected){
+    const report='通常 '+(selected.normal??3)+'/3　撮影 '+selected.js+'/5'+(selected.native?'・端末 '+selected.device+'/5':'');
+    tuneMessage(report);
   }
 }
-async function autoBalance(){
+async function autoBalance(strict=false){
   if(autoRunning){
-    ++scanRun;tuneRunning(false);tuneMessage('調整を中止しました。');scanSync();syncExport();return;
+    ++scanRun;tuneRunning(false);scanSync();syncExport();tuneMessage('調整を中止しました。');return;
   }
   if(!canScan()||mode!=='easy')return;
-  const run=++scanRun;
-  const alive=()=>run===scanRun && mode==='easy' && autoRunning;
-  tuneRunning(true);
-  scanSync();syncExport();
-  const settings=parameters(),current=+balance.value;
-  const trialMasks=[...searchCache.rows].sort((a,b)=>b.hits-a.hits||a.sse-b.sse).slice(0,2);
-  const sizes=[...checkSizes()].sort((a,b)=>a-b);
-  const deadline=performance.now()+7200;
-  const tested=new Set();
-  let best=-1;
-  // Reuse a known success only when the current renderer settings equal the slider's.
-  if(fields.every(k=>settings[k]===easyDesigns[current][k])&&trialMasks[0].hits===sizes.length){
-    best=current;tested.add(best);
+  const run=++scanRun,text=activeText,scale=+$('resolution').value;
+  const alive=()=>run===scanRun&&autoRunning&&mode==='easy';
+  const stop=msg=>{
+    if(!alive())return;
+    tuneRunning(false);scanSync();syncExport();tuneMessage(msg);
+  };
+  const current=tuneMatch(),start=+balance.value;
+  tuneRunning(true);scanSync();syncExport();
+  tuneMessage(strict?'撮影テストで5条件すべてを確認します…':'撮影テストで読みやすさを確認します…');
+  const ids=[...searchCache.rows].sort((a,b)=>b.hits-a.hits||a.sse-b.sse||a.id-b.id).map(r=>r.id);
+  const seen=new Map();
+  let leader=null,reader=null;
+  const deadline=performance.now()+8500;
+  const trialOrder=strict?[5,1,3,4,2,0]:[1,3,4,2,0,5];
+  const expired=()=>performance.now()>deadline;
+  function better(a,b){
+    return a&&(!b||a.value>b.value||a.value===b.value&&(a.hits>b.hits||
+      a.hits===b.hits&&(a.sse<b.sse||a.sse===b.sse&&a.id<b.id)));
   }
-  async function passes(value){
-    tested.add(value);
-    tuneMessage('3つの大きさで読み取りを確認中　仕上がり '+value);
-    const cfg={...settings,...easyDesigns[value]};
-    for(const row of trialMasks){
-      await scanPause();
-      if(!alive())return false;
-      const q=variants[row.id];
-      drawPlain(q,previewPlain);
-      compose(q,previewPlain,trialArt,sourcePixels,cfg,false);
-      // Smallest first so a failed candidate is usually eliminated in one scan.
-      if(sizes.every(w=>{
-        try{return readAt(trialArt,w,q).ok;}catch{return false;}
-      })){
-        best=Math.max(best,value);
+  // 0 is an undeformed reference, never counted among the five conditions.
+  // Every single effect must pass. Only the combined stress test is optional.
+  async function assess(value,id,knownRow){
+    const key=value*8+id;
+    if(seen.has(key))return seen.get(key);
+    seen.set(key,null);
+    const q=variants[id],cfg=easyDesigns[value];
+    if(knownRow&&knownRow.hits!==3)return null;
+    drawPlain(q,previewPlain);
+    const restorePlan=compose(q,previewPlain,trialArt,sourcePixels,cfg,false);
+    const image=renderExport(scale,q,cfg,trialArt,restorePlan.cells,false);
+    const {base,w}=cameraSource(image);
+    let js=0,device=0;
+    const frames=[];
+    for(const i of trialOrder){
+      const frame=cameraFrame(base,w,cameraCases[i][1]);
+      const ok=cameraRead(frame.pixels,frame.side,text);
+      if(!ok&&(strict||i!==5))return null;
+      if(ok&&i)js++;
+      if(reader)frames[i]=frame.canvas;
+    }
+    await scanPause();if(!alive())return null;
+    if(!knownRow&&!measure(trialArt,q).every(r=>r.ok))return null;
+    if(scale!==1){
+      let ok=false;
+      try{ok=readAt(image,image.width,q).ok;}finally{probe.width=probe.height=1;}
+      if(!ok)return null;
+    }
+    if(reader){
+      for(const i of trialOrder){
+        try{
+          const codes=await cameraLimit(reader.detect(frames[i]),900);
+          if(!alive())return null;
+          const ok=codes.some(c=>c.rawValue===text);
+          if(!ok&&(strict||i!==5))return null;
+          if(ok&&i)device++;
+        }catch{
+          // An unavailable implementation is not a successful measurement.
+          reader=null;device=null;break;
+        }
+      }
+    }
+    const result={value,id,js,native:!!reader,device:reader?device:null,
+      hits:reader?Math.min(js,device):js,scale,sse:restorePlan.initial-restorePlan.gain};
+    seen.set(key,result);
+    return result;
+  }
+  async function tryLevel(value,count){
+    const order=leader?[leader.id,...ids.filter(id=>id!==leader.id)]:ids;
+    tuneMessage((strict?'5条件を確認中':'撮影テスト中')+'　仕上がり '+value);
+    for(const id of order.slice(0,count)){
+      if(!alive()||expired())break;
+      await scanPause();if(!alive())return false;
+      const trial=await assess(value,id);
+      if(trial){
+        if(better(trial,leader))leader=trial;
         return true;
       }
-      if(performance.now()>deadline)break;
     }
     return false;
   }
   try{
-    let high=100;
-    if(best<100&&!await passes(100))high=99;
-    while(alive()&&best<high&&performance.now()<deadline){
-      const value=Math.ceil((best+high)/2);
-      if(!await passes(value))high=value-1;
+    try{reader=await systemReader();}catch{reader=null;}
+    if(!alive())return;
+    // Probe several masks near the typical boundary, then narrow the interval.
+    // On an already successful design, retain its measured level as a floor.
+    const floor=current&&(!strict||current.hits===5&&(current.normal??3)===3)?current.value:0;
+    if(floor){leader=current;seen.set(floor*8+current.id,current);}
+    let high=strict&&current?current.value:100;
+    let level=Math.min(high,Math.max(floor+1,strict?20:40));
+    if(!floor&&start>level&&fields.every(k=>parameters()[k]===easyDesigns[start][k])&&
+       readings.length===3&&readings.every(r=>r.ok)&&!strict&&view==='art'){
+      await tryLevel(start,1);
+      if(leader)level=Math.min(high,leader.value+10);
     }
-    // Passing is not strictly monotone. Probe the area above the boundary too.
-    const edge=best;
-    for(const delta of [6,3,2]){
-      if(!alive()||performance.now()>deadline)break;
-      const value=edge+delta;
-      if(value>best&&value<=100&&!tested.has(value))await passes(value);
+    for(let k=0;k<8&&alive()&&!expired()&&high>(leader?.value||0);k++){
+      const ok=await tryLevel(level,k===0?4:2);
+      if(!ok)high=level-1;
+      const low=leader?.value||0;
+      if(high<=low)break;
+      level=Math.ceil((low+high)/2);
+    }
+    // Readability is not monotone in either slider value or mask. Try extra
+    // masks just above the best result before the complete comparison.
+    if(!alive())return;
+    const edge=leader?.value||0;
+    for(const delta of [4,1]){
+      const v=edge+delta;
+      if(!leader||!alive()||expired()||v>100||v<=leader.value)continue;
+      await tryLevel(v,delta===4?4:8);
+    }
+    if(!alive())return;
+    if(!leader){
+      const report=await checkUnchanged(alive,text);
+      const hint=+$('version').value>6||$('ecc').value!=='H'?'発展モードで細かさや訂正レベルを変えてみてください。':'';
+      stop(strict?'5条件すべてに通る候補が見つからず、元の設定を残しました。'+report:
+        '単独4条件と通常3サイズを通る候補が見つからず、元の設定を残しました。'+report+hint);
+      return;
+    }
+    // Evaluate every mask at the chosen slider value, keeping a passing
+    // candidate even if the normal three-size winner has lower RGB error.
+    const pos=leader.value,rows=[];
+    for(const id of maskNumbers){
+      tuneMessage('仕上がり '+pos+'　模様を比較中 '+(id+1)+' / 8');
+      await scanPause();if(!alive())return;
+      rows.push(evaluateMask(id,easyDesigns[pos]));
+    }
+    for(const row of [...rows].sort((a,b)=>a.sse-b.sse)){
+      if(!alive())return;
+      if(row.hits!==3||row.id===leader.id)continue;
+      if(leader.hits===5&&row.sse>=leader.sse)break;
+      if(expired())break;
+      await scanPause();if(!alive())return;
+      const candidate=await assess(pos,row.id,row);
+      if(better(candidate,leader))leader=candidate;
+    }
+    if(!alive())return;
+    if(rows[leader.id].hits!==3){stop('再確認で読み取れなかったため、元の設定を残しました。');return;}
+    // Commit the exact tested slider + mask pair together. No partial update
+    // on cancellation and no second automatic selection on the next render.
+    tuneRunning(false);
+    balance.value=String(pos);
+    balance.dispatchEvent(new Event('input',{bubbles:true}));
+    searchCache={key:scoreKey(),rows,winner:leader.id,tuned:leader};
+    exportKey='';cameraCheck=null;
+  }catch{stop('調整を完了できなかったため、元の設定を残しました。');}
+}
+// Keep the exported QR decodable. Within the best 8% band of image
+// distortion, prefer results with more successful scan conditions.
+async function artBalance(){
+  if(autoRunning){autoBalance();return;}
+  if(!canScan()||mode!=='easy')return;
+  const run=++scanRun,text=activeText,scale=+$('resolution').value;
+  const alive=()=>run===scanRun&&autoRunning&&mode==='easy';
+  const stop=msg=>{
+    if(!alive())return;
+    tuneRunning(false);scanSync();syncExport();tuneMessage(msg);
+  };
+  const started=performance.now();
+  const ids=[...searchCache.rows].sort((a,b)=>b.hits-a.hits||a.sse-b.sse||a.id-b.id).map(row=>row.id);
+  const tried=new Map(),eligible=[],ranks=[];
+  const timeout=()=>performance.now()-started>8200;
+  let reader=null;
+  const order=()=>[...eligible].sort((a,b)=>a.sse-b.sse||b.value-a.value||a.id-b.id);
+  const committed=+balance.value,params=parameters();
+  const canReuse=fields.every(k=>params[k]===easyDesigns[committed][k]);
+  tuneRunning(true);scanSync();syncExport();
+  tuneMessage('絵を残せる模様を探しています…');
+  function drawForExport(value,id){
+    const q=variants[id],cfg=easyDesigns[value];
+    drawPlain(q,previewPlain);
+    const result=compose(q,previewPlain,trialArt,sourcePixels,cfg,false);
+    return renderExport(scale,q,cfg,trialArt,result.cells,false);
+  }
+  async function probeLevel(value,maskIds,finish=false){
+    if(!tried.has(value))tried.set(value,Array(8));
+    const rows=tried.get(value);
+    for(const id of maskIds){
+      if(!alive()||(!finish&&timeout()))break;
+      if(rows[id])continue;
+      tuneMessage('絵を残せる模様を比較中　仕上がり '+value);
+      await scanPause();if(!alive())break;
+      const row=canReuse&&value===committed?searchCache.rows[id]:evaluateMask(id,easyDesigns[value]);
+      rows[id]=row;
+      // Evaluate non-standard sizes from the actual export on the shortlist.
+      if(scale!==1||row.tests[0].ok)eligible.push({value,id,row,sse:row.sse});
+    }
+    return rows;
+  }
+  async function rank(candidate){
+    const {id,value,row}=candidate;
+    if(candidate.checked)return;
+    candidate.checked=true;
+    tuneMessage('絵が近い候補を撮影テスト中　仕上がり '+value);
+    await scanPause();if(!alive())return;
+    const image=drawForExport(value,id);
+    if(scale!==1){
+      let ok=false;
+      // On a high-density PNG a module can span many local threshold
+      // windows. Also try the actual PNG at standard display size. The
+      // final full-resolution check and save warning remain independent.
+      try{ok=(scale>1&&readAt(image,dim,variants[id]).ok)||readAt(image,image.width,variants[id]).ok;}
+      finally{probe.width=probe.height=1;}
+      if(!ok)return;
+    }
+    const {base,w}=cameraSource(image);
+    let js=0,device=0;
+    const failed=[];
+    for(let i=1;i<cameraCases.length;i++){
+      const [name,opts]=cameraCases[i];
+      const {pixels,canvas,side}=cameraFrame(base,w,opts);
+      if(cameraRead(pixels,side,text))js++;
+      else failed.push(name);
+      if(reader){
+        try{
+          const codes=await cameraLimit(reader.detect(canvas),800);
+          if(!alive())return;
+          if(codes.some(c=>c.rawValue===text))device++;
+        }catch{reader=null;device=null;}
+      }
+      if(i===2){await scanPause();if(!alive())return;}
+    }
+    const hits=reader?Math.min(js,device):js;
+    ranks.push({id,value,scale,normal:row.hits,sse:row.sse,hits,js,failed,
+                native:!!reader,device:reader?device:null,artFirst:true});
+  }
+  async function shortlist(){
+    for(const candidate of order()){
+      if(!alive())return;
+      if(ranks.length&&candidate.sse>Math.min(...ranks.map(r=>r.sse))*1.08)break;
+      if(timeout()&&ranks.length)break;
+      if(performance.now()-started>11500)break;
+      await rank(candidate);
+    }
+  }
+  function pick(){
+    if(!ranks.length)return null;
+    const min=Math.min(...ranks.map(r=>r.sse));
+    return ranks.filter(r=>r.sse<=min*1.08)
+      .sort((a,b)=>(b.normal+b.hits)-(a.normal+a.hits)||a.sse-b.sse||b.value-a.value||a.id-b.id)[0];
+  }
+  try{
+    try{reader=await systemReader();}catch{reader=null;}
+    if(!alive())return;
+    // Probe high settings first. Check all masks before fading the art,
+    // since a single mask can remain readable beyond the normal boundary.
+    const list=[90,84,78,68,52,35,18];
+    const rankedIds=ids.slice(0,2);
+    const currentId=grid.mask;
+    if(canReuse&&committed>0&&(scale===1||committed>=90))await probeLevel(committed,[currentId]);
+    let top=100;
+    if(scale===1){
+      for(const v of [100,95])await probeLevel(v,rankedIds);
+    }
+    for(const v of list){
+      if(!alive()||timeout())break;
+      await probeLevel(v,ids);
+      if(scale===1){
+        const leading=order()[0];
+        if(leading&&leading.value>=v){
+          // Look between adjacent coarse settings, keeping the strongest
+          // mask seen so far and checking the nearby alternatives.
+          let lo=leading.value,hi=top;
+          for(let j=0;j<3&&lo<hi&&!timeout();j++){
+            const mid=Math.ceil((lo+hi)/2);
+            const probeIds=[...new Set([order()[0].id,...rankedIds])];
+            await probeLevel(mid,probeIds);
+            if(eligible.some(e=>e.value===mid))lo=mid;
+            else hi=mid-1;
+          }
+          break;
+        }
+      }else{
+        await shortlist();
+        if(ranks.length)break;
+      }
+      top=v-1;
+    }
+    if(!alive())return;
+    let pos=(scale===1?order()[0]:pick())?.value;
+    if(pos!=null)await probeLevel(pos,ids,true);
+    await shortlist();if(!alive())return;
+    let leader=pick();
+    if(!leader){
+      const report=await checkUnchanged(alive,text);
+      stop('保存画像を読み取れる候補が見つからず、元の設定を残しました。'+report);return;
+    }
+    // A one- or two-tick change can recover a failed test without washing
+    // out the artwork. Keep the same error budget for these neighbours.
+    if((leader.normal<3||leader.hits<3)&&leader.value>2&&!timeout()){
+      await probeLevel(leader.value-2,[leader.id,...ids.filter(id=>id!==leader.id)]);
+      await shortlist();if(!alive())return;
+      leader=pick();
+    }
+    // Keep the actual scored winner when constructing the comparison view.
+    // A new, better candidate at an unexpanded level is itself expanded once.
+    while(tried.get(leader.value).filter(Boolean).length<8){
+      await probeLevel(leader.value,ids,true);
+      await shortlist();if(!alive())return;
+      leader=pick();
     }
     if(!alive())return;
     tuneRunning(false);
-    if(best<0){
-      tuneMessage('3つの大きさで読める候補を見つけられませんでした。読みやすさを優先してください。');
-      scanSync();syncExport();return;
-    }
-    // Re-run the normal eight-mask selection (or reuse an exact cache match).
-    balance.value=String(best);
+    balance.value=String(leader.value);
     balance.dispatchEvent(new Event('input',{bubbles:true}));
-    tuneResult=best;
-    tuneMessage('仕上がり '+best+' で8通りの模様を確認中です。');
-  }catch{
-    if(run===scanRun){
-      tuneRunning(false);tuneMessage('自動調整を完了できませんでした。手動で調整してください。');scanSync();syncExport();
-    }
-  }
+    searchCache={key:scoreKey(),rows:tried.get(leader.value),winner:leader.id,tuned:leader};
+    exportKey='';cameraCheck=null;
+  }catch{stop('調整を完了できなかったため、元の設定を残しました。');}
 }
-tuneButton.onclick=autoBalance;
+tuneButton.onclick=artBalance;
+strictButton.onclick=()=>autoBalance(true);
 tuneButton.disabled=true;
 tuneMessage('');
-
 // Box blur on a luminance image, separable with a moving sum. Keeps the
 // simulation independent of browser support for CanvasRenderingContext2D.filter.
 function cameraBlur(input,width,r){
@@ -14388,24 +14689,11 @@ async function runCameraTest(){
   captureDialog.showModal();
   try{
     const src=outputCanvas||(view==='plain'?plain:art);
-    const w=Math.min(900,Math.round((n+8)*6.25));
-    const input=makeCanvas();
-    input.width=input.height=w;
-    previewCopy(src,input);
-    const data=input.getContext('2d').getImageData(0,0,w,w).data;
-    const base=new Uint8ClampedArray(w*w);
-    for(let i=0,k=0;i<base.length;i++,k+=4)base[i]=.299*data[k]+.587*data[k+1]+.114*data[k+2];
+    const {base,w}=cameraSource(src);
     let reader=null,readerError=false;
     try{reader=await systemReader();}catch{readerError=true;}
     if(!alive())return;
-    const cases=[
-      ['基準画像',{}],
-      ['ピンぼけ',{blur:true}],
-      ['傾き 16°',{tilt:true}],
-      ['台形のゆがみ',{skew:true}],
-      ['低コントラスト',{faint:true}],
-      ['4条件の組合せ',{blur:true,tilt:true,skew:true,faint:true}]
-    ];
+    const cases=cameraCases;
     const native=!!reader;
     sample.innerHTML='<p role="status"></p><table><thead><tr><th scope="col">撮影条件</th><th scope="col">jsQR</th>'+
       (native?'<th scope="col">端末標準</th>':'')+'</tr></thead><tbody></tbody><tfoot><tr><th scope="row">変化あり</th><td>…</td>'+
@@ -14434,7 +14722,7 @@ async function runCameraTest(){
         cell.textContent=result===null?'未測定':result?'成功':'失敗';
         if(i>0&&result!==null){hits[k]+=Number(result);checks[k]++;}
       }
-      try{mark(0,jsQR(pixels,side,side,{inversionAttempts:'dontInvert'})?.data===text);}
+      try{mark(0,cameraRead(pixels,side,text));}
       catch{mark(0,null);}
       if(native){
         let found=null;
@@ -14460,7 +14748,7 @@ async function runCameraTest(){
 $('cameraTest').disabled=true;
 $('cameraTest').onclick=runCameraTest;
 $('closeCamera').onclick=()=>captureDialog.close();
-captureDialog.addEventListener('close',()=>{if(!captureDialog.open){++scanRun;$('cameraResults').replaceChildren();}});
+captureDialog.addEventListener('close',()=>{if(!captureDialog.open){$('cameraResults').replaceChildren();}});
 
 selectImage(0,samples[0].img,illustrations[0].label);</script>
 </body></html>
